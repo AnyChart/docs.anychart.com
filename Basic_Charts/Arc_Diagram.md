@@ -141,6 +141,17 @@ In the sample below, the sliders set the two bounds:
 
 {sample}BCT\_Arc\_Diagram\_13{sample}
 
+By default, the two bounds only limit the weighted sizes: a size that is already inside the range stays as it is. To spread the sizes over the whole range, call {api:anychart.charts.ArcDiagram#scaleNodeSizes}scaleNodeSizes(){api} with `true`. The lightest node is then drawn at the minimum size, the heaviest node at the maximum size, and the other nodes lie between them by weight:
+
+```
+// map the node weights into the range between the two bounds
+chart.minNodeSize(10);
+chart.maxNodeSize(40);
+chart.scaleNodeSizes(true);
+```
+
+A bound that is not set is 6 pixels for the minimum and 20 pixels for the maximum.
+
 #### Node Labels
 
 Node [labels](../Common_Settings/Labels) show the node name. Set them with the {api:anychart.core.StateSettings#labels}labels(){api} method of the normal state; the hovered and selected states override the settings you give them and inherit the rest. Pointing at a link highlights the labels of both nodes it connects.
