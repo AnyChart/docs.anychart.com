@@ -279,6 +279,23 @@ series.selected().risingStroke("#0066cc", 4);
 
 {sample}BCT\_Waterfall\_Chart\_04{sample}
 
+#### Palette Colors
+
+By default, the columns use the fills of the theme, and the palette of the chart is ignored. To take the fills from the palette, call the {api:anychart.charts.Waterfall#usePaletteColors}usePaletteColors(){api} method with `true`:
+
+```
+// take the fills of the columns from the palette
+chart.usePaletteColors(true);
+```
+
+Rising, falling, and total columns get the first, second, and third colors of the palette. To set these colors, use the {api:anychart.charts.Waterfall#palette}palette(){api} method; without it, the palette of the theme is used.
+
+Only the fills change: the strokes of columns and connectors keep their colors. A fill set on the series overrides the palette color.
+
+In the sample below, the columns take their fills from the palette of the theme:
+
+{sample}BCT\_Waterfall\_Chart\_11{sample}
+
 #### Connectors
 
 A connector is a line connecting two columns of a Waterfall chart. To configure the stroke of connectors, call the {api:anychart.charts.Waterfall#connectors}connectors(){api} method and then {api:anychart.core.waterfall.Connectors#stroke}stroke(){api}:
@@ -306,9 +323,38 @@ var data = [
 ];
 ```
 
-Here is a sample, notice there is no connector between two last bars: **2023** and **Total**:
+A total column added with the {api:anychart.charts.Waterfall#addTotal}addTotal(){api} method can also be drawn without the connector that leads to it. To do so, set the `drawConnector` field of its settings to `false`; the connector that starts at the total is still drawn:
+
+```
+// add a total without the connector that leads to it
+chart.addTotal({x: "Q2", name: "H1", drawConnector: false});
+```
+
+To change this setting on a total that is already added, use the {api:anychart.core.waterfall.Total#drawConnector}drawConnector(){api} method of the total.
+
+In the sample below, there is no connector between the last two columns, **2023** and **Total**, and no connector between **Q2** and the **H1** total:
 
 {sample}BCT\_Waterfall\_Chart\_09{sample}
+
+### Arrows
+
+An arrow connects two columns and shows the difference between their values. To add an arrow, call the {api:anychart.charts.Waterfall#addArrow}addArrow(){api} method and set the categories of the two columns in the `from` and `to` fields:
+
+```
+chart.addArrow({from: "Start", to: "Mar"});
+```
+
+By default, the label of an arrow shows the difference between the values of the two columns. To change the text, set `format` in the `label` field: the `{%value}` token returns the difference, and the `{%percent}` token returns it as a share of the value of the `from` column:
+
+```
+chart.addArrow({from: "Mar", to: "End", label: {format: "{%percent}"}});
+```
+
+By default, the line and the label of an arrow are kept inside the plot: an arrow that would lie beyond the plot edge is moved toward the columns. The scale is not widened to make room for arrows. To let arrows keep their own position, pass `false` to the {api:anychart.charts.Waterfall#arrowsInsidePlot}arrowsInsidePlot(){api} method; the part of an arrow beyond the plot edge is then cut off.
+
+In the sample below, two arrows are added to the chart:
+
+{sample}BCT\_Waterfall\_Chart\_12{sample}
 
 ### Point Size
 

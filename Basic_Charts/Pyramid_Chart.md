@@ -235,7 +235,14 @@ chart.connectorLength(45);
 
 #### Overlapping
 
-Sometimes labels overlap each other. To allow or forbid overlapping, use the {api:anychart.charts.Pyramid#overlapMode}overlapMode(){api} method. The code sample below demonstrates setting labels with overlapping allowed.
+Sometimes labels overlap each other. To allow or forbid overlapping, use the {api:anychart.charts.Pyramid#overlapMode}overlapMode(){api} method.
+
+By default, the chart does not let its labels overlap:
+
+* labels outside the pyramid that would overlap are moved apart, also when several separate groups of labels overlap;
+* labels inside the pyramid are hidden when they do not fit into their points.
+
+The code sample below demonstrates setting labels with overlapping allowed.
 
 ```
 // allow labels overlapping

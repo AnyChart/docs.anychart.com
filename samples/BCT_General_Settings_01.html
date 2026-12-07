@@ -60,7 +60,10 @@ anychart.onDocumentReady(function () {
     series1.normal().fill("#04b4ae", 0.3);
     series1.hovered().fill("#04b4ae", 0.1);
     series1.selected().fill("#04b4ae", 0.5);
-    series1.normal().hatchFill("zig-zag", "#808080", 1, 15);
+    // use the hatch fill from the palette in the normal state
+    series1.normal().hatchFill(function () {
+      return this.sourceHatchFill;
+    });
     series1.hovered().hatchFill("zig-zag", "#808080", 1, 15);
     series1.selected().hatchFill("zig-zag", "#808080", 1, 15);
     series1.normal().stroke("#04b4ae");

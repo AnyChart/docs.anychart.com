@@ -207,6 +207,10 @@ var series2 = chart.column(seriesData_2);
 
 {sample}BCT\_Column\_Chart\_04{sample}
 
+#### Zero Points
+
+By default, a point whose value is 0 is drawn. To hide such points, pass `false` to the {api:anychart.core.cartesian.series.Column#zeroPointsVisible}zeroPointsVisible(){api} method of the series. A hidden zero point has no column and no label, and the other columns keep their places. A point without a value (`null`) is not a zero point.
+
 ### Padding
 
 To set the padding between columns and column groups, use these methods:

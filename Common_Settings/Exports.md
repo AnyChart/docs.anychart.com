@@ -91,6 +91,8 @@ saveAsJpg({"width": 360,
            "filename": "My Chart JPG"});
 ```
 
+In the browser, {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} writes a JPEG image. JPEG has no transparency: a transparent chart background is black in the file. The forceTransparentWhite flag takes effect only when the [export server](#export_server) makes the image.
+
 To launch the export you need to use these methods as shown:
 
 ```
@@ -175,6 +177,8 @@ chart.saveAsXml("chart_xml");
 // save chart data and configuration in json format
 chart.saveAsJson("json_config");
 ```
+
+By default, the output of {api:anychart.core.Chart#toJson}toJson(){api} and {api:anychart.core.Chart#saveAsJson}saveAsJson(){api} depends on the charts created earlier on the page. Once a treemap or a sunburst chart has been created, it holds only the settings that differ from the default theme. Both forms load back to an equivalent chart. To get the full configuration regardless of the other charts on the page, pass `true` as the second argument of toJson(): `chart.toJson(true, true)`. The saveAsJson() method always saves the default output.
 
 Here is a sample of chart save as XML and save as JSON methods:
 

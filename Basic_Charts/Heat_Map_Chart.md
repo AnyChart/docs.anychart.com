@@ -144,6 +144,8 @@ Combine them with the following methods:
 
 Also, you can use some other methods from {api:anychart.core.StateSettings}anychart.core.StateSettings{api}.
 
+By default, cells are outlined with a white stroke, one pixel thick in the normal state. On small cells, the default stroke gets thinner with the cell, and when a side of a cell is shorter than two pixels, it is not drawn. A stroke you set yourself is drawn as set, whatever the size of the cells.
+
 In the sample below, there is a Heat Map chart with appearance settings configured:
 
 ```
@@ -206,6 +208,8 @@ chart = anychart.heatMap(data);
 
 By default, the color scale of a Heat Map chart is ordinal, and cells are colored in graded shades of one color rather than in the colors of the chart [palette](../Appearance_Settings/Palettes); to choose the colors yourself, create the color scale explicitly, as described below. Color ranges are set automatically.
 
+To show the color scale next to the chart, enable the **color range** by using the {api:anychart.charts.HeatMap#colorRange}colorRange(){api} method. With the ordinal color scale, the color range shows the ranges and their colors. With the linear color scale, it looks like a gradient from the first to the second color. The color range is disabled by default; when enabled, it is placed below the cells and takes its space from them. You can find the available settings here: {api:anychart.core.ui.ColorRange}anychart.core.ui.ColorRange{api}.
+
 #### Ordinal
 
 To customize the **ordinal color scale**, you should create it explicitly by using the {api:anychart.scales#ordinalColor}ordinalColor(){api} constructor.
@@ -232,6 +236,33 @@ chart.colorScale(customColorScale);
 
 {sample}BCT\_Heat\_Map\_Chart\_05{sample}
 
+#### Automatic Ranges
+
+If you do not set ranges, the ordinal color scale calculates them automatically. By default, automatic ranges are intervals of equal width that start at the minimum heat and cover the maximum, and their limits are whole numbers.
+
+To make each automatic range hold about the same number of different values, call {api:anychart.scales.OrdinalColor#autoRangesMode}autoRangesMode(){api} with the `"quantile"` parameter.
+
+To keep the limits of automatic ranges fractional, call {api:anychart.scales.OrdinalColor#autoRangesRounding}autoRangesRounding(){api} with `false`. This way, heat values that all lie between 0 and 1 get different colors rather than one.
+
+These settings do not affect ranges set by {api:anychart.scales.OrdinalColor#ranges}ranges(){api}.
+
+In the sample below, the automatic ranges hold about the same number of values and have fractional limits:
+
+```
+// create a color scale with automatic ranges
+var customColorScale = anychart.scales.ordinalColor();
+customColorScale.autoRangesMode("quantile");
+customColorScale.autoRangesRounding(false);
+
+// set the color scale as the color scale of the chart
+chart.colorScale(customColorScale);
+
+// enable the color range
+chart.colorRange().enabled(true);
+```
+
+{sample}BCT\_Heat\_Map\_Chart\_11{sample}
+
 #### Linear
 
 To create a **linear color scale**, use the {api:anychart.scales#linearColor}linearColor(){api} constructor.
@@ -240,7 +271,7 @@ Then call {api:anychart.scales.LinearColor#colors}colors(){api} to set two color
 
 Finally, call {api:anychart.charts.HeatMap#colorScale}colorScale(){api} to set your scale as the color scale of the chart.
 
-In the following sample, there is a Heat Map with a linear color scale:
+In the following sample, there is a Heat Map with a linear color scale and a color range:
 
 ```
 // create and configure a color scale.
@@ -249,6 +280,9 @@ customColorScale.colors(["#00ccff", "#ffcc00"]);
 
 // set the color scale as the color scale of the chart
 chart.colorScale(customColorScale);
+
+// enable the color range
+chart.colorRange().enabled(true);
 ```
 
 {sample}BCT\_Heat\_Map\_Chart\_06{sample}

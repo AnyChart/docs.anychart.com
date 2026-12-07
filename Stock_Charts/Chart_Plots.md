@@ -112,6 +112,8 @@ Each plot can have a legend, see [Legend](Legend) article to learn more about th
 
 Each plot can have {api:anychart.core.stock.Plot#noData}noData{api} label configured, see [No Data Label](../Working_with_Data/No_Data_Label) to learn more.
 
+When a theme enables the no-data label for all charts, a stock chart shows it only on a plot that has no data, once per plot.
+
 ## Disabling and Removing
 
 If you want to disable plot temporarily use the {api:anychart.core.stock.Plot#enabled}enabled(){api} method, the series and settings will stay there once you enable plot again.

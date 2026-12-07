@@ -43,6 +43,9 @@ anychart.onDocumentReady(function () {
     return anychart.color.darken(this.sourceColor, 0.4);
   });
 
+  // outline the links: the hovered and selected states keep this stroke
+  chart.link().normal().stroke("#1b2740", 1);
+
   // draw a white hatch pattern over the links
   chart.link().hatchFill("backward-diagonal", "#ffffff", 1, 8);
 

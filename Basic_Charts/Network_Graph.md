@@ -213,6 +213,24 @@ graph2.layout().iterationCount(0);
 
 {sample}BCT\_Network\_Graph\_04{sample}
 
+#### Subgraphs Placement
+
+By default, the disconnected parts of a graph (subgraphs) are placed side by side in one row.
+
+To place them in a grid, combine the {api:anychart.charts.Graph#layout}layout(){api} method with {api:anychart.core.graph.elements.Layout#subgraphsPlacement}subgraphsPlacement(){api} and pass `"grid"` as a parameter. The rows of the grid follow the aspect ratio of the chart area:
+
+```
+// place disconnected subgraphs in a grid
+chart2.layout().subgraphsPlacement("grid");
+```
+
+The placement works only with the **forced** layout and an iteration step above 0.
+
+A graph with thousands of mostly unconnected nodes is laid out without freezing the page.
+
+In the sample below, the subgraphs of the first chart are placed in a row, and for the second chart they are placed in a grid:
+
+{sample}BCT\_Network\_Graph\_20{sample}
 
 ### Rotation
 
@@ -727,6 +745,24 @@ chart.tooltip().format(function() {
 });
 ```
 
+#### Label Background
+
+By default, labels of nodes and edges have no background.
+
+To add a [background](../Appearance_Settings/Background) to labels, use the {api:anychart.core.ui.LabelsFactory#background}background(){api} method of the labels of nodes or edges:
+
+```
+// set the background of labels of nodes and edges
+chart.nodes().labels().background({enabled: true, fill: "#fff3e0", stroke: "#ffa000"});
+chart.edges().labels().background({enabled: true, fill: "#e0f2f1", stroke: "#00bfa5"});
+```
+
+A rotated label keeps its background under the text. The background is drawn with a solid fill: a gradient is reduced to its first color.
+
+In the sample below, labels of nodes and edges have backgrounds of different colors:
+
+{sample}BCT\_Network\_Graph\_21{sample}
+
 ### Navigation
 
 By default, you can navigate Network Graphs with the help of the mouse - see the [Behavior](#behavior) section. Also, you can use special methods or a Zoom Control Panel, as shown in the subsections below.
@@ -819,6 +855,8 @@ It is possible to prevent or modify the behavior of the chart and its parts as w
 #### Chart Behavior
 
 By default, users have an opportunity to drag and drop the chart and zoom it in and out with the mouse wheel.
+
+The mouse wheel zooms around the pointer: the point under the pointer stays in place wherever the chart stands on the page.
 
 To modify the behavior of the chart, use the {api:anychart.charts.Graph#interactivity}interactivity(){api} method.
 

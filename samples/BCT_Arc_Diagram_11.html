@@ -29,6 +29,11 @@
         <input type="range" min="0.2" max="1.2" step="0.05" value="0.8" oninput="changeCurvature(this.value)">
         <output id="curvatureValue">0.8</output>
     </label>
+    <label>Node spacing
+        <input type="range" min="0" max="20" step="1" value="10" oninput="changeNodeSpacing(this.value)">
+        <output id="nodeSpacingValue">10%</output>
+    </label>
+    <label><input type="checkbox" onclick="changeKeepNodeSpacing(this.checked)" checked> keep node spacing</label>
 </div>
 <div id="container"></div>
 <script>
@@ -50,6 +55,8 @@ anychart.onDocumentReady(function () {
 
   // give the row of nodes most of the node line
   chart.nodesSpan("85%");
+  // set the gap between neighboring nodes as a share of the node line
+  chart.nodeSpacing("10%");
 
   // set the height of the links and curve them below the node line
   chart.curvature(0.8);
@@ -67,11 +74,21 @@ function changeNodesSpan(value) {
   document.getElementById("nodesSpanValue").value = value + "%";
 }
 
-
 // change the height of the links: the chart redraws itself
 function changeCurvature(value) {
   chart.curvature(value);
   document.getElementById("curvatureValue").value = value;
+}
+
+// change the gap between neighboring nodes: the chart redraws itself
+function changeNodeSpacing(value) {
+  chart.nodeSpacing(value + "%");
+  document.getElementById("nodeSpacingValue").value = value + "%";
+}
+
+// keep the gaps and shrink the nodes, or shrink both, when the row does not fit
+function changeKeepNodeSpacing(enabled) {
+  chart.keepNodeSpacing(enabled);
 }
 </script>
 </body>

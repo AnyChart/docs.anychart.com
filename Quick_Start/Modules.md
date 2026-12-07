@@ -50,7 +50,7 @@ For example, to create an exportable Pie chart, combine Core with the [Pie and D
 
 The same logic applies to the **Base** module. However, please note that it already includes some chart types, so you have to reference other modules only if you need to add a chart type that is not included or a feature.
 
-As for **Bundle**, it includes all other modules except [Extensions](#extensions), the [Boost WebGL Renderer](#boost_webgl_renderer), the [VML Renderer](#vml_renderer) and the [themes](#themes). Add those yourself when you need them.
+As for **Bundle**, it includes all other modules except [Extensions](#extensions), the [Boost Canvas Renderer](#boost_canvas_renderer), the [Boost WebGL Renderer](#boost_webgl_renderer), the [VML Renderer](#vml_renderer) and the [themes](#themes). Add those yourself when you need them.
 
 ## Builder
 
@@ -64,7 +64,7 @@ You can also build a file that contains your license key. See the [Credits](Cred
 
 ## Bundle
 
-The AnyChart Bundle build contains all [chart modules](#chart_modules) and [features](#features), except the [Boost WebGL Renderer](#boost_webgl_renderer) and the [VML Renderer](#vml_renderer). It is the biggest file, use it cautiously.
+The AnyChart Bundle build contains all [chart modules](#chart_modules) and [features](#features), except the [Boost Canvas Renderer](#boost_canvas_renderer), the [Boost WebGL Renderer](#boost_webgl_renderer) and the [VML Renderer](#vml_renderer). It is the biggest file, use it cautiously.
 
 ```
 <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-bundle.min.js"></script>
@@ -475,15 +475,33 @@ The UI Binding module is a set of utilities for binding HTML5 UI elements to cha
 <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui-binding.min.js"></script>
 ```
 
+### Boost Canvas Renderer
+
+A module that draws [Performance Boost](../Common_Settings/Performance_Boost) on a canvas. None of the bundles includes it:
+
+```
+<script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-boost-canvas.min.js"></script>
+```
+
+A chart with boost enabled loads this module by itself, once per page, from the same location as the other modules (see [Loading Modules on Demand](#loading_modules_on_demand)). A self-hosted copy of the library needs the module file in that folder. Until the module arrives, the first chart in boost mode is drawn in SVG, and it is drawn again on the canvas when the module is loaded.
+
+To draw boost on the canvas from the first frame, add the script tag above after the main module, or load the module before the chart is drawn:
+
+```
+anychart.loadModule("boost-canvas").then(function () {
+  chart.draw();
+});
+```
+
 ### Boost WebGL Renderer
 
-A module that enables the WebGL renderer for [Performance Boost](../Common_Settings/Performance_Boost). Canvas-based boost is part of the main bundle and needs no extra module; this one is only for the heaviest datasets. The module is new in AnyChart 9 - the file is not published under an 8.x release path, so the script tag below only resolves against a 9.x release:
+A module that enables the WebGL renderer for [Performance Boost](../Common_Settings/Performance_Boost). It works on top of the [Boost Canvas Renderer](#boost_canvas_renderer) and is only for the heaviest datasets:
 
 ```
 <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-boost-webgl.min.js"></script>
 ```
 
-It can also be loaded on demand, in which case boost falls back to Canvas until it resolves. `loadModule()` takes the release path from the AnyChart script tag already on the page, so it never needs a version of its own:
+It can also be loaded on demand, in which case boost falls back to Canvas until it resolves. Loading this module on demand loads the Boost Canvas Renderer first. `loadModule()` takes the release path from the AnyChart script tag already on the page, so it never needs a version of its own:
 
 ```
 anychart.loadModule("boost-webgl");

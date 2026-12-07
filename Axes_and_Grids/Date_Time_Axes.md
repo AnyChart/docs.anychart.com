@@ -128,6 +128,20 @@ minorTicks.interval(0, 2);
 
 Ticks can define years, months, days, hours, minutes and seconds. The order of defining ticks is: **years interval**, **months interval**, **days interval**, **hours interval**, **minutes interval**, **seconds interval**. The order is quite strict. You may not define following intervals of the one, you need, but you have to define previous ones as 0. If you want to define more, than one instance of intervals, just adjust the one, you need.
 
+By default, ticks are placed on UTC boundaries, and {api:anychart.format#outputTimezone}outputTimezone(){api} changes only the labels, not the positions of the ticks. To place ticks on the boundaries of local time, such as local midnight and noon, use the {api:anychart.scales.DateTimeTicks#timezoneOffset}timezoneOffset(){api} method of the ticks with an offset in minutes. The sign of the offset is the same as in {api:anychart.format#outputTimezone}outputTimezone(){api}: -120 is UTC+2. Setting the same offset in both methods results in labels on round local hours:
+
+```
+anychart.format.outputTimezone(-120);
+ticks.interval(0, 0, 0, 12);
+ticks.timezoneOffset(-120);
+```
+
+The offset is a fixed number of minutes and does not change with daylight saving time. Minor ticks without their own offset use the offset of the major ticks.
+
+In the sample below, the ticks of a 12-hour interval are placed on the boundaries of UTC+2:
+
+{sample}AGST\_DateTime\_Axes\_03{sample}
+
 ## Sample Line Chart with DateTime X-Axis
 
 In this sample we will create a Line Chart with DateTime X-axis and set major and minor interval ticks and intervals. The Y-axis will be Logarithmic - to show small values in the first years and big values in last year.

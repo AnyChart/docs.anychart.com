@@ -111,6 +111,8 @@ Colors and sizes of tiles represent the `value` field. Alternatively, sizes can 
 
 Please note: you do not need to specify values and sizes of parent elements - they are calculated automatically. Also note that tiles are [sorted](#sorting_order) by value, but if you add the `size` field, they are sorted by size.
 
+A tile whose width or height at the current chart size is less than one pixel is drawn one pixel wide or high. This way, the chart is laid out even when one value is far larger than the others.
+
 On the Treemap chart below, the size of each tile represents the population of a country (`size`), and the color represents the population density (`value`):
 
 ```

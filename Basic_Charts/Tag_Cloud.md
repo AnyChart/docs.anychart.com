@@ -201,6 +201,21 @@ chart.normal().fontWeight(600);
 
 {sample}BCT\_Tag\_Cloud\_Chart\_04{sample}
 
+#### Long Words
+
+By default, a word that does not fit in the cloud at its font size is omitted. To show such a word in a smaller font instead, use the {api:anychart.charts.TagCloud#fitLongWords}fitLongWords(){api} method with `true`:
+
+```
+// shrink a word that does not fit instead of omitting it
+chart.fitLongWords(true);
+```
+
+The font size of the word is reduced step by step, and at the smallest size the other [angles](#angles) of the chart are tried. A word that fits at no size is still omitted. A word with a font size set in the normal state is not shrunk, only turned to another angle. The words that fit keep their places.
+
+In the sample below, clear the checkbox to see the long word omitted:
+
+{sample}BCT\_Tag\_Cloud\_Chart\_17{sample}
+
 ### Color Scale
 
 By default, elements are colored in the colors of the default [palette](../Appearance_Settings/Palettes). You can also create a color scale, linear or ordinal, and add a color range.

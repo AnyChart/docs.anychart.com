@@ -20,6 +20,7 @@ This section includes articles about features shared by most of the charts and m
 * [Point Size](Point_Size)
 * [Automatic Coloring](Automatic_Coloring)
 * [Calendar](Calendar)
+* [DOM Access and CSS Classes](DOM_Access_and_CSS_Classes)
 
 ## Interactivity
 

@@ -56,14 +56,14 @@ anychart.onDocumentReady(function () {
     // configure the font
     chart.maxFontSize(18);
 
-    // set the chart title
-    chart.title("Word Tree: Interactivity");
-
     // set the container id
     chart.container("container");
 
     // initiate drawing the chart
     chart.draw();
+
+    // show the drilldown path in the title
+    showPath();
 });
 
 // drill down to a data item
@@ -73,11 +73,24 @@ function drillToItem() {
   var item = chart.data().search("value", "a");
   // drill down to the item
   chart.drillTo(item);
+  showPath();
 }
 
 // drill up a level
 function drillUpALevel() {
   chart.drillUp();
+  showPath();
+}
+
+// show the drilldown path in the title
+function showPath() {
+  // get the drilldown path
+  var path = chart.getDrilldownPath();
+  var words = [];
+  for (var i = 0; i < path.length; i++) {
+    words.push(path[i].get("value"));
+  }
+  chart.title("Path: " + words.join(" > "));
 }
 </script>
 </body>

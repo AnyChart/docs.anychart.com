@@ -52,6 +52,8 @@ In AnyChart there are many settings that are configured in the same way for all 
 
 Read the overview of general settings: [General Settings](../Basic_Charts/General_Settings).
 
+A PERT chart supports [Performance Boost](../Common_Settings/Performance_Boost): to enable boost mode, use the {api:anychart.charts.Pert#boostEnabled}boostEnabled(){api} method. By default, it is disabled.
+
 ## Special Settings
 
 ### Interactivity

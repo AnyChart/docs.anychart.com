@@ -22,13 +22,14 @@
 <body>
 <div id="controls">
     <label>Smallest
-        <input type="range" min="2" max="20" step="2" value="10" oninput="changeMinNodeSize(this.value)">
-        <output id="minNodeSizeValue">10</output>
+        <input type="range" min="2" max="20" step="2" value="4" oninput="changeMinNodeSize(this.value)">
+        <output id="minNodeSizeValue">4</output>
     </label>
     <label>Largest
-        <input type="range" min="6" max="20" step="2" value="16" oninput="changeMaxNodeSize(this.value)">
-        <output id="maxNodeSizeValue">16</output>
+        <input type="range" min="6" max="40" step="2" value="24" oninput="changeMaxNodeSize(this.value)">
+        <output id="maxNodeSizeValue">24</output>
     </label>
+    <label><input type="checkbox" onclick="changeScaleNodeSizes(this.checked)" checked> scale node sizes</label>
 </div>
 <div id="container"></div>
 <script>
@@ -49,17 +50,16 @@ anychart.onDocumentReady(function () {
   chart.title("Arc Diagram: Node Size");
 
   // keep the weighted sizes between the two bounds
-  chart.minNodeSize(10);
-  chart.maxNodeSize(16);
+  chart.minNodeSize(4);
+  chart.maxNodeSize(24);
+  // map the node weights into the range between the two bounds
+  chart.scaleNodeSizes(true);
 
   // set the container id
   chart.container("container");
   // initiate drawing the chart
   chart.draw();
 });
-
-
-
 
 // set the smallest size a weighted node can take
 function changeMinNodeSize(value) {
@@ -71,6 +71,11 @@ function changeMinNodeSize(value) {
 function changeMaxNodeSize(value) {
   chart.maxNodeSize(value);
   document.getElementById("maxNodeSizeValue").value = value;
+}
+
+// map the weights into the bounds, or only keep the weighted sizes within them
+function changeScaleNodeSizes(enabled) {
+  chart.scaleNodeSizes(enabled);
 }
 </script>
 </body>

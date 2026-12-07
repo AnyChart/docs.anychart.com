@@ -74,6 +74,12 @@ for (var i = 0; i < indices.length; i++) {
 
 With filtering switched off, or with no filter set, it returns every index.
 
+### Checking Filter Changes
+
+To keep a filter change only after your own check, such as a save on a server, use the {api:anychart.charts.DataSheet#syncHandler}syncHandler(){api} method. The grid applies the change at once and passes your function an object with `kind` set to `'filter'`, the new `filters` and the `previousFilters`.
+
+When the function throws or returns a promise that rejects, the grid puts the previous filters back, redraws, and dispatches the `syncerror` event. The filters set before the first draw do not call the function. The same handler checks cell edits and sorts, see [Cell Editing](Cell_Editing).
+
 ## Search
 
 Search finds text anywhere in the grid and highlights it. It does not hide the other rows - that is what [Filtering](#filtering) is for. The two are easy to confuse.

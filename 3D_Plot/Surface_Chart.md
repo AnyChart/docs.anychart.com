@@ -147,6 +147,14 @@ chart.xAxis().labels(false);
 chart.yAxis().labels(false);
 ```
 
+By default, the Y-axis is drawn on the floor edge closest to the viewer. To draw it on the opposite edge of the floor, call the {api:anychart.core.axes.Surface#plane}plane(){api} method of the Y-axis with the `'far'` value:
+
+```
+chart.yAxis().plane('far');
+```
+
+The axis title remains at the bottom of the chart. Only the Y-axis has this setting.
+
 ### Grids
 
 Surface plot has three grids, each of them can be configured separately by using {api:anychart.charts.Surface#xGrid}xGrid{api}, {api:anychart.charts.Surface#yGrid}yGrid{api}, and {api:anychart.charts.Surface#zGrid}zGrid{api} methods.
@@ -193,3 +201,32 @@ colorRange.orientation('right');
 ```
 
 {sample}Surface\_Chart\_08{sample}
+
+### Markers and Droplines
+
+To show individual points over the surface, enable markers with the {api:anychart.charts.Surface#markers}markers(){api} method and pass the points to the {api:anychart.core.surface.markers.Controller#data}data(){api} method of the markers. A point is an array `[x, y, z]` or an object `{x, y, z}`; an object can also set the `size`, `fill`, `stroke`, and `type` of its own marker:
+
+```
+var markers = chart.markers();
+markers.enabled(true);
+markers.data([
+    [-3, 0, 20],
+    [0, -2, 25],
+    {x: 3, y: 1, z: 20, size: 8, fill: '#dd2c00'}
+]);
+```
+
+Droplines connect each marker to the planes of the chart. To show them, use the {api:anychart.core.surface.markers.droplines.Controller#enabled}enabled(){api} method of {api:anychart.core.surface.markers.Controller#droplines}droplines(){api}. By default, a dropline runs to the floor only. To choose the planes, pass one plane name or an array of names to the {api:anychart.core.surface.markers.droplines.Controller#planes}planes(){api} method:
+
+* `'z'` is the floor of the chart.
+* `'x'` is the wall at the minimum of the X scale.
+* `'y'` is the wall at the minimum of the Y scale.
+
+```
+markers.droplines().enabled(true);
+markers.droplines().planes(['z', 'x', 'y']);
+```
+
+In the sample below, droplines run from each marker to the floor and to both walls:
+
+{sample}Surface\_Chart\_09{sample}

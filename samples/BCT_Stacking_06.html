@@ -12,15 +12,19 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css" />
     
     <style>
-        html, body, #container {
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; }
+        #controls { padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; }
+        #container { flex: 1; }
     </style>
 </head>
 <body>
+<div id="controls">
+    <span>Stack mode:</span>
+    <label><input type="radio" name="stackMode" onclick="changeStackMode('value')" checked> value</label>
+    <label><input type="radio" name="stackMode" onclick="changeStackMode('percent')"> percent</label>
+    <label><input type="checkbox" onclick="countLine(this.checked)"> count the line in the percentages</label>
+</div>
 <div id="container"></div>
 <script>
 anychart.onDocumentReady(function () {
@@ -39,7 +43,7 @@ anychart.onDocumentReady(function () {
     var seriesData_3 = data.mapAs({x: 0, value: 3});
 
     // create a chart
-    var chart = anychart.column();
+    chart = anychart.column();
 
     /* enable the value stacking mode
     on the default primary value scale*/
@@ -51,7 +55,7 @@ anychart.onDocumentReady(function () {
     chart.line(seriesData_3);
 
     // set the chart title
-    chart.title("Value Stacked Chart: Overlay of Unstackable Series");
+    chart.title("Stacked Chart: Overlay of Unstackable Series");
 
     // set the container id
     chart.container("container");
@@ -60,6 +64,16 @@ anychart.onDocumentReady(function () {
     chart.draw();
 
 });
+
+// set the stack mode of the default primary value scale
+function changeStackMode(value) {
+    chart.yScale().stackMode(value);
+}
+
+// include or exclude the line series in the percentages of a percent stack
+function countLine(value) {
+    chart.percentStackExcludesUnstackable(!value);
+}
 </script>
 </body>
 </html>

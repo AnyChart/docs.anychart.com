@@ -7,10 +7,17 @@ That is why the grid stays fast with a large data set: the first `draw()` of 5,0
 
 ## Buffer Size and Full Rendering
 
-To change how virtual scrolling works, call {api:anychart.charts.DataSheet#virtualScroll}virtualScroll(){api}. It returns the controller, which has two settings:
+To change how virtual scrolling works, call {api:anychart.charts.DataSheet#virtualScroll}virtualScroll(){api}. It returns the controller, which has three settings:
 
 * {api:anychart.core.dataSheet.VirtualScroll#bufferSize}bufferSize(){api} - the number of extra rows kept on each side, 10 by default. A bigger buffer makes fast scrolling smoother and keeps more rows in the page
 * {api:anychart.core.dataSheet.VirtualScroll#enabled}enabled(false){api} - renders every row at once. Use it only for small grids, or when you need the whole table in the page for printing or testing
+* {api:anychart.core.dataSheet.VirtualScroll#columns}columns(true){api} - keeps in the page only the columns in the horizontal view, the same buffer of columns on each side, the pinned columns and the checkbox column. Use it for grids with many columns. By default, every column is rendered
+
+With `columns(true)`, the columns left out keep their width in the horizontal scroll range and are rendered as you scroll to them. Columns also keep their configured width instead of narrowing when the row overflows. The setting has no effect while header groups are defined.
+
+To show the first rows of a big render at once, use the {api:anychart.charts.DataSheet#progressiveRowThreshold}progressiveRowThreshold(){api} method. When more rows than the threshold are rendered at the same time, the first rows appear immediately and the rest in the following animation frames. The rows counted are the rows of the visible window, or every row when virtual scrolling is disabled. By default, the threshold is `null` and all rows are rendered in a single pass.
+
+To fill the gap while those rows are drawn, use the {api:anychart.charts.DataSheet#skeleton}skeleton(true){api} method. The rows not drawn yet are shown as empty placeholder rows of the row height, about as many as fit the visible height of the grid. They disappear as the real rows are drawn. Without a progressive row threshold, no placeholder rows appear.
 
 The code below builds 5,000 rows and sets the buffer to 25:
 

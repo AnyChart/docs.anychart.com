@@ -37,6 +37,11 @@ series.a11y(true);
 
 Before going into specific settings of accessibility, you can configure chart elements.
 
+By default, the description of a chart for screen readers names the chart type, its series, and its Y and X scales:
+
+* When the X scale has more than 20 categories, the description gives their number, the first and the last one instead of listing them all.
+* When the chart is zoomed along the X scale, the description also states which part of the X scale is shown.
+
 Set the titles of the chart and series with the {api:anychart.core.Chart#a11y}a11y(){api} method to make them readable by VoiceOver. Combine it with the {api:anychart.core.utils.ChartA11y#titleFormat}titleFormat(){api} method for both the chart and series.
 
 ```
