@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="BCT Tag Cloud Chart 17"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-tag-cloud.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css" />
+
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; }
+        #controls { padding: 8px; text-align: center; }
+        #container { flex: 1; }
+    </style>
+</head>
+<body>
+<div id="controls">
+    <label><input type="checkbox" onclick="chart.fitLongWords(this.checked)" checked> fit long words</label>
+</div>
+<div id="container"></div>
+<script>
+anychart.onDocumentReady(function () {
+
+    // create data
+    var data = [
+      {x: "learning", value: 80},
+      {x: "internationalization", value: 78},
+      {x: "includes", value: 56},
+      {x: "lists", value: 44},
+      {x: "meaning", value: 40},
+      {x: "useful", value: 36},
+      {x: "different", value: 32},
+      {x: "grammar", value: 28},
+      {x: "teaching", value: 24},
+      {x: "example", value: 20},
+      {x: "thing", value: 12}
+    ];
+
+    // create a chart and set the data
+    chart = anychart.tagCloud(data);
+
+    // set the chart title
+    chart.title("Tag Cloud Chart: Long Words");
+
+    // allow horizontal and vertical words only
+    chart.angles([0, 90]);
+
+    // shrink a word that does not fit instead of omitting it
+    chart.fitLongWords(true);
+
+    // set the container id
+    chart.container("container");
+
+    // initiate drawing the chart
+    chart.draw();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="CMN DOM Access 01"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css" />
+
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+anychart.onDocumentReady(function () {
+
+    var dataSet = anychart.data.set([
+        ["Q1", 120, 90],
+        ["Q2", 150, 110],
+        ["Q3", 170, 140],
+        ["Q4", 130, 160]
+    ]);
+
+    var chart = anychart.column();
+    chart.title("Column Chart: DOM Element");
+    chart.title().padding(10);
+    chart.legend(true);
+
+    var series1 = chart.column(dataSet.mapAs({x: 0, value: 1}));
+    series1.name("Product A");
+    var series2 = chart.column(dataSet.mapAs({x: 0, value: 2}));
+    series2.name("Product B");
+
+    chart.container("container");
+    chart.draw();
+
+    // get the DOM element of the first series and style it
+    var seriesElement = series1.getDomElement();
+    seriesElement.style.filter = "drop-shadow(4px 4px 3px rgba(0, 0, 0, 0.5))";
+});
+</script>
+</body>
+</html>

@@ -164,6 +164,44 @@ header.level(0).format(function() {
 
 {sample :height 220}GANTT\_Timeline\_Header\_08{sample}
 
+To set the date formats of an individual level, use the {api:anychart.core.gantt.TimeLineHeader.Level#formats}formats(){api} method. List the formats in order of preference: the level uses the first format that fits its cells.
+
+A format can be either a date-time pattern or a function that returns the label text. The function receives an object with the `tickValue`, `end`, `unit`, `count`, and `scale` fields, which are also available through `this`.
+
+In a week level, the `ww` pattern shows the number of the week a cell covers, counted from the first day of the week set in the locale.
+
+In the sample below, the week level has a function and a pattern as its formats:
+
+```
+// set the formats of the first level of the timeline header
+var header = chart.getTimeline().header();
+header.level(0).formats([
+  function() {
+    return "Week " + anychart.format.dateTime(this.tickValue, "ww");
+  },
+  "ww"
+]);
+```
+
+{sample :height 220}GANTT\_Timeline\_Header\_10{sample}
+
+### Label Overflow
+
+By default, a label that is wider than its cell is drawn at its full size and clipped by the cell.
+
+To fit such labels, call the {api:anychart.core.gantt.TimeLineHeader.LevelWrapper#labelOverflow}labelOverflow(){api} method of the level with the `"resolve"` value. The font of the shortest format is reduced to fit the cell, and if the label still does not fit, the level shows no labels.
+
+In the sample below, you can switch the label overflow mode of the week level:
+
+```
+// set the format and the label overflow mode of the first level
+var header = chart.getTimeline().header();
+header.level(0).formats(["'Week 'ww' of 'yyyy"]);
+header.level(0).labelOverflow("resolve");
+```
+
+{sample :height 250}GANTT\_Timeline\_Header\_11{sample}
+
 ## Level Height
 
 You can change the height of an [individual level](#individual_levels) by using the {api:anychart.core.gantt.TimeLineHeader.LevelWrapper#height}height(){api} method.

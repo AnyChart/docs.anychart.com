@@ -83,6 +83,8 @@ When working with annotations, the following {api:anychart.enums.EventType}event
 <tr><td>annotationChangeStart</td><td>Event that occurs right after the mouseDown event.</td></tr>
 <tr><td>annotationChange</td><td>Event that occurs while dragging.</td></tr>
 <tr><td>annotationChangeFinish</td><td>Event that occurs right after the mouseUp event.</td></tr>
+<tr><td>annotationMouseOver</td><td>Event that occurs when the pointer enters an annotation.</td></tr>
+<tr><td>annotationMouseOut</td><td>Event that occurs when the pointer leaves an annotation.</td></tr>
 </table>
 
 Please note that you should attach listeners to the chart object.

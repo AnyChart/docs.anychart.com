@@ -190,6 +190,8 @@ There are a lot of event types which are broken to two categories: mouse-oriente
 </tbody>
 </table>
 
+A pie chart fires the hover event of a slice each time the pointer enters the slice, also from a neighboring slice or from the chart background.
+
 ### Mouse-Related
 
 Mouse-Related events provide no information about the point. 
@@ -233,6 +235,29 @@ chart.listen("pointDblClick", function(e){
 ```
 
 {sample}CMN\_Event\_Listener\_07{sample}
+
+### Annotation-Related
+
+Charts fire the annotationMouseOver event when the pointer enters an annotation and the annotationMouseOut event when the pointer leaves it. Both events carry the annotation in the `annotation` property:
+
+```
+chart.listen("annotationMouseOver", function(e) {
+  chart.title("Over the " + e.annotation.getType() + " annotation");
+});
+chart.listen("annotationMouseOut", function() {
+  chart.title("Hover the Annotation");
+});
+```
+
+To show a tooltip while the pointer is over an annotation, use the {api:anychart.core.annotations.Base#tooltip}tooltip(){api} method of the annotation. By default, the tooltip is disabled. It shows the annotation type and its anchors:
+
+```
+range.tooltip().enabled(true);
+```
+
+In the sample below, hover the annotation to change the chart title and see the tooltip.
+
+{sample}CMN\_Event\_Listener\_09{sample}
 
 ## Manage Single Point
 

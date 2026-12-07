@@ -23,6 +23,8 @@ AnyChart allows you to specify some visual settings of your chart: for example, 
 
 You can find more information in the [Appearance Settings](../Appearance_Settings) and [States](../Common_Settings/Interactivity/States) aticles as well as articles about particular chart types.
 
+To set the hatch fill in code, pass a function to {api:anychart.core.StateSettings#hatchFill}hatchFill(){api}: inside it, the hatch fill from the palette is available as `this.sourceHatchFill`.
+
 In the sample below, there is an Area and two Line series with appearance settings (fill, hatch fill, stroke) configured in all states :
 
 ```
@@ -33,7 +35,9 @@ var series1 = chart.area(seriesData_1);
 series1.normal().fill("#04b4ae", 0.3);
 series1.hovered().fill("#04b4ae", 0.1);
 series1.selected().fill("#04b4ae", 0.5);
-series1.normal().hatchFill("zig-zag", "#808080", 1, 15);
+series1.normal().hatchFill(function () {
+  return this.sourceHatchFill;
+});
 series1.hovered().hatchFill("zig-zag", "#808080", 1, 15);
 series1.selected().hatchFill("zig-zag", "#808080", 1, 15);
 series1.normal().stroke("#04b4ae");
@@ -291,3 +295,7 @@ There are two ways how AnyChart can distribute series on the axis with the ordin
 ## Custom Drawing
 
 It is possible to override the rendering function for most types of series. This remarkable feature allows you to create your own unique types of series and charts. For more information, see this article: [Custom Drawing](Custom_Drawing).
+
+## Removing a Chart
+
+To remove a chart from the page and free the resources it holds, call the `dispose()` method of the {api:anychart.core.Chart}chart{api}. It is safe to call on a chart that has not been drawn.

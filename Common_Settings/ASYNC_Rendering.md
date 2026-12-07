@@ -52,6 +52,8 @@ chart.draw();
 isAsync = true;
 ```
 
+To keep the page responsive while a whole stage renders, use the {api:anychart.graphics.vector.Stage#asyncMode}asyncMode(){api} method of the stage. By default, it is disabled. In this mode, a large chart is drawn to the end over several passes. To run code after the drawing is complete, listen to the `renderfinish` event of the stage.
+
 You can take a look at this sample in Playground and change rendering mode to see how this affects code execution:
 
 {sample}CMN\_Async\_01{sample}

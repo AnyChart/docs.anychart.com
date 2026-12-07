@@ -179,6 +179,8 @@ Instead of one of these values, pass a comparator function. It gets two layers a
 
 The method restacks the bands only: the [legend](#legend) goes on listing the layers in the order they were added.
 
+The layer order, the [offset](#offset), and the stack direction of the Y scale, set with {api:anychart.scales.Linear#stackDirection}stackDirection(){api}, can be changed on a chart that is already drawn: the chart redraws itself with the layers restacked.
+
 ```
 // set the initial layer order
 chart.sortOrder("inside-out");

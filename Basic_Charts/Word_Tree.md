@@ -367,6 +367,18 @@ The Word Tree chart is interactive by default. It comes with a built-in drilldow
 
 * {api:anychart.charts.Wordtree#drillTo}drillTo(){api} to drill to an item
 * {api:anychart.charts.Wordtree#drillUp}drillUp(){api} to drill up
+* {api:anychart.charts.Wordtree#getDrilldownPath}getDrilldownPath(){api} to get the drilldown path
+
+The drilldown path is an array of data items from the root word down to the word the chart is drilled to. To read a word, call `get("value")` on an item:
+
+```
+// get the drilldown path
+var path = chart.getDrilldownPath();
+var words = [];
+for (var i = 0; i < path.length; i++) {
+  words.push(path[i].get("value"));
+}
+```
 
 Sometimes you might also need to perform a [search](../Working_with_Data/Tree_Data_Model#searching) in the data with the {api:anychart.data.Tree#search}search(){api} method of the {api:anychart.data.Tree}anychart.data.Tree{api} class
 (see the [Tree Data Model](../Working_with_Data/Tree_Data_Model) article to learn more about operating tree-like data). For example, if you want to drill down to a particular item in the data tree, call {api:anychart.data.Tree#search}search(){api} to get the item and {api:anychart.charts.TreeMap#drillTo}drillTo(){api} to drill down to it. For drilling up, call {api:anychart.charts.TreeMap#drillUp}drillUp(){api}:
@@ -383,6 +395,6 @@ chart.drillTo(item);
 chart.drillUp();
 ```
 
-This sample shows how to drill down to a particular item and then drill up:
+This sample shows how to drill down to a particular item and then drill up, with the drilldown path in the title:
 
 {sample}BCT\_Word\_Tree\_10{sample}

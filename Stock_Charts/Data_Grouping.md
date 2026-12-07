@@ -7,6 +7,8 @@ AnyStock Charts processes table-formatted data using [table data model](../Worki
 
 To work with large data sets and represent them successfully on the screen AnyStock is able to group data points using {api:anychart.core.stock.Grouping}Grouping{api} methods. 
 
+To limit the number of points a series draws after grouping, use the {api:anychart.core.cartesian.series.Base#maxPointsRendered}maxPointsRendered(){api} method of the series. With the `"auto"` value, the limit is derived from the width of the plot. To choose how the points are thinned, use the {api:anychart.core.cartesian.series.Base#decimationAlgorithm}decimationAlgorithm(){api} method of the series. By default, stock series are not thinned. Thinned OHLC, candlestick, range column and HiLo series keep the highest high and the lowest low. The algorithms are described in the [Performance Boost](../Common_Settings/Performance_Boost#algorithms) article.
+
 ## Settings
 
 There are several methods for adjusting Grouping. We can define the maximum number of the points show using the {api:anychart.core.stock.Grouping#maxVisiblePoints}maxVisiblePoints(){api} method, the minimum width for each point using {api:anychart.core.stock.Grouping#minPixPerPoint}minPixPerPoint(){api} and work with grouping states using other settings that are described in this article.

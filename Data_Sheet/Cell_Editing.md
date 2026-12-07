@@ -3,7 +3,7 @@
 
 Cell editing lets the user change a value directly in the grid. A double-click opens an editor inside the cell, and the accepted value goes into the row object you passed to the grid, so the array in your page stays the current copy of the data.
 
-Use cell editing when people correct or enter values in the table instead of only reading them - a price list, a stock count, a review sheet. This article shows how to turn editing on, which editor each column gets, how to check a value before the grid accepts it, how to undo a change, how to read the edited data, and which limits the editor has.
+Use cell editing when people correct or enter values in the table instead of only reading them - a price list, a stock count, a review sheet. This article shows how to turn editing on, which editor each column gets, how to check a value before the grid accepts it, how to undo a change, how to read the edited data, how to roll back the changes your own code rejects, and which limits the editor has.
 
 ## Turning Editing On
 
@@ -71,6 +71,35 @@ chart.listen('celleditend', function () {
 
 To stop an edit from starting, return `false` from a `celleditstart` listener, or call `e.preventDefault()` in it - see [Events](Events).
 
+## Syncing Changes
+
+To check each change on your side, for example while you save it to a server, pass a function to {api:anychart.charts.DataSheet#syncHandler}syncHandler(){api}. By default, no handler is set.
+
+The grid calls the function after every cell edit, sort and filter it has already applied:
+
+* The change object has a `kind` field: `'edit'`, `'sort'` or `'filter'`
+* An edit change holds `field`, `oldValue` and `newValue`, along with the row and column indexes
+* A sort or filter set before the first draw does not call the function
+
+Return a promise. When it rejects, or when the function throws, the grid puts the previous value, sort or filter back and redraws. A rolled-back edit also leaves the undo history:
+
+```
+chart.syncHandler(function (change) {
+  if (change.kind === 'edit' && change.newValue > 5000) {
+    return Promise.reject('a price above 5000 is refused');
+  }
+  return Promise.resolve();
+});
+```
+
+Each rejection fires the `syncerror` event with the fields of the change, `error` (the rejection reason) and `rolledBack`. The `rolledBack` field is `false` when a newer change of the same cell, sort or filter has replaced the rejected one: the grid then leaves the newer change in place.
+
+```
+chart.listen('syncerror', function (e) {
+  document.getElementById('hint').innerHTML = 'rejected: ' + e.error;
+});
+```
+
 ## Editing Limits
 
 Three things to know before you use cell editing in your own code:
@@ -81,6 +110,6 @@ Three things to know before you use cell editing in your own code:
 
 ## Editing in Practice
 
-In the sample below, double-click a Product or a Price cell to edit it: the panel under the grid shows your own array, a price of 0 or less is rejected, and `Undo last edit` reverts the last change.
+In the sample below, double-click a Product or a Price cell to edit it: the panel under the grid shows your own array, a price of 0 or less is rejected, a price above 5000 is rolled back by the sync handler, and `Undo last edit` reverts the last change.
 
 {sample}DS\_Data\_Sheet\_13{sample}

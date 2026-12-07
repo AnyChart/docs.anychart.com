@@ -56,6 +56,10 @@ anychart.onDocumentReady(function () {
   // the connectors into the second level: an orange arrowhead
   chart.level(1, {connectorEndMarker: {fill: "#f57c00"}});
 
+  // the arrowhead of the connector into a hovered or selected card: larger and red
+  chart.hovered().connectorEndMarker({size: 18, fill: "#e53935"});
+  chart.selected().connectorEndMarker({size: 18, fill: "#e53935"});
+
   // add the zoom control
   var zoomController = anychart.ui.zoom();
   zoomController.target(chart);
@@ -65,6 +69,8 @@ anychart.onDocumentReady(function () {
   chart.container("container");
   // initiate drawing the chart
   chart.draw();
+  // select one card
+  chart.select("prod");
 });
 
 // change the type of the middle marker, or turn it off

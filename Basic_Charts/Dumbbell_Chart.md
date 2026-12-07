@@ -147,7 +147,15 @@ seriesLastYear.selected().markers().type("cross");
 seriesLastYear.selected().markers().size(9);
 ```
 
-In the sample below, one series has round endpoints and the other square ones; the round endpoints turn into larger diamonds when you hover over them and into larger crosses when you click them:
+To set the outline of one endpoint, use the {api:anychart.core.StateSettings#lowStroke}lowStroke(){api} and {api:anychart.core.StateSettings#highStroke}highStroke(){api} methods of a state. They outline the low and the high endpoint and take precedence over the stroke of {api:anychart.core.cartesian.series.Dumbbell#markers}markers(){api}. The hover and selected states without a stroke of their own use the normal one. A `stroke` in the `marker` field of a point takes precedence over both methods:
+
+```
+// set the stroke of the low and high endpoints
+seriesThisYear.normal().lowStroke("#7f7f7f", 3);
+seriesThisYear.normal().highStroke("#00cc99", 3);
+```
+
+In the sample below, one series has round endpoints and the other square ones, outlined in gray at the low end and in green at the high end; the round endpoints turn into larger diamonds when you hover over them and into larger crosses when you click them:
 
 {sample}BCT\_Dumbbell\_Chart\_03{sample}
 

@@ -171,7 +171,7 @@ chart.column(seriesData_4).yScale(yScale2);
 
 ### With Unstackable Series
 
-When you combine a set of stackable series with any number of series if unstackable type the stackable series form a stack and unstackable series are displayed as always. This way you can show a trend over a stack without creating any extra scales. Please see a sample below:
+When you combine a set of stackable series with any number of series of unstackable type, the stackable series form a stack and unstackable series are displayed as always. This way you can show a trend over a stack without creating any extra scales:
 
 ```
 /* enable the value stacking mode
@@ -183,6 +183,16 @@ chart.column(seriesData_1);
 chart.column(seriesData_2);
 chart.line(seriesData_3);
 ```
+
+By default, unstackable series, such as line, marker, and range area, are not included in the percentages of a percent stack:
+
+* the stacked series fill the full height of the scale;
+* the Y scale stays from 0 to 100;
+* a value of an unstackable series beyond this range is clipped.
+
+To include unstackable series in the percentages, use the {api:anychart.charts.Cartesian#percentStackExcludesUnstackable}percentStackExcludesUnstackable(){api} method with `false` as the parameter. In this case, the shares of the stacked series change, and the Y scale can extend beyond 0 to 100.
+
+In the sample below, you can switch the stack mode and include the line series in the percentages.
 
 {sample}BCT\_Stacking\_06{sample}
 

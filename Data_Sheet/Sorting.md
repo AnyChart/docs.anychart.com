@@ -3,7 +3,7 @@
 
 Sorting sets the order of the rows in the grid. The user sorts by clicking a column header, and you can set the same order from code. A sort can have more than one level, so rows that tie on the first field are put in order by the next one.
 
-Sorting is on from the start, so a grid that only needs header clicks needs no setup at all. This article shows how the header clicks work, how to set and clear a sort from code, what happens to header clicks while a sort set from code is in place, why sorting does nothing in a grouped grid, and what the `sort` event carries.
+Sorting is on from the start, so a grid that only needs header clicks needs no setup at all. This article shows how the header clicks work, how to set and clear a sort from code, what happens to header clicks while a sort set from code is in place, why sorting does nothing in a grouped grid, what the `sort` event carries, and how to check a sort change with your own function.
 
 ## Header Clicks
 
@@ -59,3 +59,9 @@ Sorting works on flat data only. When the rows are [grouped](Grouping), or when 
 A `sort` event fires whenever the grid re-sorts the rows. That is more often than you would expect: a filter change or a data change re-runs the sort and fires the event again, even though the sort itself did not change. A `draw()` that changes nothing fires nothing.
 
 The payload depends on where the sort came from, not on how many levels it has. A sort made by a plain header click carries `column` and `order`. A sort set with `sortBy()`, with `addSort()` or by Shift+click carries `sorts` instead, even when it has only one level. So check `e.sorts` first, as the code in [Events](Events) does.
+
+### Checking Sort Changes
+
+To keep a sort only after your own check, such as a save on a server, use the {api:anychart.charts.DataSheet#syncHandler}syncHandler(){api} method. The grid applies the sort at once and passes your function an object with `kind` set to `'sort'`, the new `sorts` and the `previousSorts`. Both lists hold the sort levels in effect as `field` and `order` pairs, so a plain header click arrives as a list of one level.
+
+When the function throws or returns a promise that rejects, the grid puts the previous sort back, redraws, and dispatches the `syncerror` event. A sort set before the first draw does not call the function. The same handler checks cell edits and filters, see [Cell Editing](Cell_Editing).

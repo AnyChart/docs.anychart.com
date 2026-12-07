@@ -217,7 +217,7 @@ The `type` field of a data item picks the layout of its card. Three types are bu
 
 The details of the department and agent cards carry their own labels, such as "Headcount:" and "Owner:". A card without a `type` shows the `name` and `title` fields, like the cards in the rest of this article. A field that an item does not have is left out of its card.
 
-To change a type or add your own, call {api:anychart.charts.OrgChart#nodeTypes}nodeTypes(){api} with an object keyed by the type name. For each part of the card — `image`, `title`, `subtitle`, `details`, `badge` — give the data field to read, or `null` to hide the part. A type also takes the style settings that `level()` takes, except the connector markers, and they apply to every card of that type.
+To change a type or add your own, call {api:anychart.charts.OrgChart#nodeTypes}nodeTypes(){api} with an object keyed by the type name. For each part of the card — `image`, `title`, `subtitle`, `details`, `badge` — give the data field to read, or `null` to hide the part. A type also takes the style settings that `level()` takes, and they apply to every card of that type. The [connector markers](#connector_markers) of a type are drawn on each connector that leads to a card of that type.
 
 ```
 // give the department cards their own fill
@@ -370,7 +370,15 @@ To set the markers of the connectors that lead into one level, pass the same obj
 chart.level(1, {connectorEndMarker: {fill: "#f57c00"}});
 ```
 
-In the sample below, every connector has a dot, a diamond, and an arrowhead, the arrowheads that lead into the second level are orange, one data item makes its own arrowhead green, and the radio buttons switch the middle marker:
+To give the markers their own look in the **hover** and **selected** [states](../Common_Settings/Interactivity/States), call {api:anychart.core.StateSettings#connectorStartMarker}connectorStartMarker(){api}, {api:anychart.core.StateSettings#connectorMiddleMarker}connectorMiddleMarker(){api}, or {api:anychart.core.StateSettings#connectorEndMarker}connectorEndMarker(){api} on {api:anychart.charts.OrgChart#hovered}hovered(){api} or {api:anychart.charts.OrgChart#selected}selected(){api}. The markers of a connector take the state of the card at its child end. A field that the state does not set is taken from the normal marker, so `{fill: "#e53935"}` changes the color and keeps the type and the size. A state object with `enabled: true` shows a marker that the normal state leaves off. The `hovered` and `selected` objects of [level()](#levels), of a [node type](#node_types), and of a data item take the same marker settings.
+
+```
+// the arrowhead of the connector into a hovered or selected card: larger and red
+chart.hovered().connectorEndMarker({size: 18, fill: "#e53935"});
+chart.selected().connectorEndMarker({size: 18, fill: "#e53935"});
+```
+
+In the sample below, every connector has a dot, a diamond, and an arrowhead, the arrowheads that lead into the second level are orange, one data item makes its own arrowhead green, the arrowhead into a hovered or selected card grows and turns red, and the radio buttons switch the middle marker:
 
 {sample}BCT\_Org\_Chart\_18{sample}
 

@@ -177,7 +177,15 @@ You do not have to declare the columns. With no setup the grid makes one column 
 
 An automatic column also gets an automatic data type. That is why `1200` appears as `1,200` in the sample below. This is **not** true once you declare the columns yourself - see [Data Types and Formats](Columns#data_types_and_formats).
 
-In the sample below, eight product rows become six automatic columns, and the price `1200` reads `1,200`.
+By default, a field that first appears in a later row gets no column. To build the automatic columns from more rows, use the {api:anychart.charts.DataSheet#autoColumnScan}autoColumnScan(){api} method with the number of rows to scan. The columns follow the order in which their fields first appear, and `Infinity` scans every row:
+
+```
+chart.autoColumnScan(value ? Infinity : 1);
+```
+
+A call on a drawn grid rebuilds the automatic columns. Once you declare the columns yourself, the method has no effect.
+
+In the sample below, the price `1200` reads `1,200`, and you can scan every row to give the `supplier` field of the last row its own column.
 
 {sample}DS\_Data\_Sheet\_01{sample}
 

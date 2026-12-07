@@ -1,7 +1,7 @@
 {:index 3}
 # Columns
 
-A column is one vertical slice of the grid. It binds to one field of your data, carries a title in the header, and decides how the grid formats, sorts and edits every value under that title. With no setup at all the grid builds one column per key of the first row object, which is enough for a quick look at the data. As soon as you need a real table - your own titles, a money format, a fixed left column - you declare the columns yourself and take over the whole set.
+A column is one vertical slice of the grid. It binds to one field of your data, carries a title in the header, and decides how the grid formats, sorts and edits every value under that title. With no setup at all the grid builds one column per key of the first row object, which is enough for a quick look at the data. To give a column to a field that first appears in a later row, set the number of rows to scan with the {api:anychart.charts.DataSheet#autoColumnScan}autoColumnScan(){api} method: the columns follow the order in which their fields first appear, and `Infinity` scans every row. As soon as you need a real table - your own titles, a money format, a fixed left column - you declare the columns yourself and take over the whole set.
 
 This article shows how to declare columns, how to set the data type and the format of their cells, how to control their width, and how to pin a column to an edge or move it to another position. Every setting on this page belongs to a single column.
 

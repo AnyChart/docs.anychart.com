@@ -412,6 +412,9 @@ The `dateTimeFormat` formatting parameter allows setting date/time patterns. Use
 <tr><td>'</td><td>escape for text</td><td>'Date='</td></tr>
 <tr><td>'</td><td>single quote</td><td>'o''clock'</td></tr></table>
 
+The week number (`w`) changes on the first day of the week of the locale.
+With the default locale, where the week starts on Sunday, a Sunday gets the number of the week that begins on it.
+
 ### Samples
 
 In the next sample we have formatted the scale according to the Old British currency system (before 1971), when \u00a31 was equivalent to 20 shillings and 1 shilling = 12 pence.

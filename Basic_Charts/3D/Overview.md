@@ -139,6 +139,23 @@ var series3 = chart.column(seriesData_3);
 
 {sample}BCT\_3D\_04{sample}
 
+### Y-Axes Plane
+
+By default, the Y axes of 3D Column, Bar, Area, and Line charts are drawn on the front face of the chart, in front of the series.
+
+To draw the Y axes on the back face, behind the series, use the {api:anychart.charts.Cartesian3d#yAxesPlane}yAxesPlane(){api} method with `"far"` as the parameter:
+
+```
+// draw the y-axes on the back face of the chart
+chart.yAxesPlane("far");
+```
+
+A Y axis pinned with the `value()` method stays where that method places it.
+
+In the sample below, the Y axis of a 3D Column chart is drawn on the back face.
+
+{sample}BCT\_3D\_05{sample}
+
 ##Supported Types
 
 Here is the list of supported 3D charts:
