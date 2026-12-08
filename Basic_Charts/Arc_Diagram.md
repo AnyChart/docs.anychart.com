@@ -130,7 +130,7 @@ A node has three [states](../Common_Settings/Interactivity/States): **normal**, 
 
 #### Node Size
 
-A node is drawn as a circle whose size follows its weight. Without further settings the sizes run from 6 to 20 pixels, and the {api:anychart.charts.ArcDiagram#minNodeSize}minNodeSize(){api} and {api:anychart.charts.ArcDiagram#maxNodeSize}maxNodeSize(){api} methods only cut off the sizes outside the bounds they set. To stretch the sizes over the bounds instead, so that the lightest node is drawn at the minimum and the heaviest at the maximum, call {api:anychart.charts.ArcDiagram#scaleNodeSizes}scaleNodeSizes(){api} with `true`:
+The size of a node follows its weight: the heaviest node is 20 pixels across, the lighter nodes are proportionally smaller, but not smaller than 6 pixels. To change these limits, use the {api:anychart.charts.ArcDiagram#minNodeSize}minNodeSize(){api} and {api:anychart.charts.ArcDiagram#maxNodeSize}maxNodeSize(){api} methods. To stretch the sizes over the whole range between the limits, so that the heaviest node takes the maximum and the lightest the minimum, call {api:anychart.charts.ArcDiagram#scaleNodeSizes}scaleNodeSizes(){api} with `true`:
 
 ```
 // keep the weighted sizes between the two bounds
