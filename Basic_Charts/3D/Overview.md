@@ -148,7 +148,7 @@ The Y axes of 3D Column, Bar, Area, and Line charts can be drawn on the back fac
 chart.yAxesPlane("far");
 ```
 
-A Y axis pinned with the `value()` method stays where that method places it.
+The setting does not move a Y axis pinned with the `value()` method.
 
 In the sample below, the Y axis of a 3D Column chart is drawn on the back face.
 

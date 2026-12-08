@@ -129,16 +129,14 @@ chart.legend().iconSize(20);
 
 ### Hover Color
 
-By default, a legend icon keeps the normal color of its series when the series or one of its points is hovered.
-
-To make legend icons take the hovered fill, stroke, and hatch fill of their series, call the {api:anychart.core.ui.Legend#iconHoverColor}iconHoverColor(){api} method with `true` as a parameter:
+To make legend icons take the hovered fill, stroke, and hatch fill of their series when the series or one of its points is hovered, call the {api:anychart.core.ui.Legend#iconHoverColor}iconHoverColor(){api} method with `true` as a parameter:
 
 ```
 // make legend icons take the hovered color of their series
 chart.legend().iconHoverColor(true);
 ```
 
-When the hover ends, the icon returns to the normal color. An icon color set with the {api:anychart.core.cartesian.series.Column#legendItem}legendItem(){api} method of a series is kept on hover. This setting works for the series of Cartesian charts.
+By default, the icons keep the normal color of their series. With the setting on, an icon returns to the normal color when the hover ends. An icon color set with the {api:anychart.core.cartesian.series.Column#legendItem}legendItem(){api} method of a series is kept on hover. This setting works for the series of Cartesian charts.
 
 In the sample below, hover over a column to see its legend icon change color:
 

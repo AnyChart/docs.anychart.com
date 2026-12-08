@@ -128,7 +128,7 @@ minorTicks.interval(0, 2);
 
 Ticks can define years, months, days, hours, minutes and seconds. The order of defining ticks is: **years interval**, **months interval**, **days interval**, **hours interval**, **minutes interval**, **seconds interval**. The order is quite strict. You may not define following intervals of the one, you need, but you have to define previous ones as 0. If you want to define more, than one instance of intervals, just adjust the one, you need.
 
-By default, ticks are placed on UTC boundaries, and {api:anychart.format#outputTimezone}outputTimezone(){api} changes only the labels, not the positions of the ticks. To place ticks on the boundaries of local time, such as local midnight and noon, use the {api:anychart.scales.DateTimeTicks#timezoneOffset}timezoneOffset(){api} method of the ticks with an offset in minutes. The sign of the offset is the same as in {api:anychart.format#outputTimezone}outputTimezone(){api}: -120 is UTC+2. Setting the same offset in both methods results in labels on round local hours:
+To place ticks on the boundaries of local time, such as local midnight and noon, use the {api:anychart.scales.DateTimeTicks#timezoneOffset}timezoneOffset(){api} method of the ticks with an offset in minutes. Without it, ticks are placed on UTC boundaries, and {api:anychart.format#outputTimezone}outputTimezone(){api} changes only the labels. The sign of the offset is the same as in outputTimezone(): -120 is UTC+2. Setting the same offset in both methods results in labels on round local hours:
 
 ```
 anychart.format.outputTimezone(-120);

@@ -37,7 +37,7 @@ When the magnitude of difference between values is too high, some elements with 
 chart.minPointLength(10);
 ```
 
-By default, a point whose value is 0 is drawn. To hide such points, pass `false` to the {api:anychart.core.cartesian.series.Column#zeroPointsVisible}zeroPointsVisible(){api} method of a column or bar series. A hidden zero point has no shape and no label, even when the minimum length is set, and the other points keep their places. A point without a value (null) is not a zero point and is not affected.
+To hide the points whose value is 0, pass `false` to the {api:anychart.core.cartesian.series.Column#zeroPointsVisible}zeroPointsVisible(){api} method of a column or bar series: a hidden zero point has no shape and no label, even when the minimum length is set, and the other points keep their places. A point without a value (null) is not a zero point.
 
 ```
 // get the series of the first chart
