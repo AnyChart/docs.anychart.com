@@ -53,7 +53,9 @@ chart.dateTimeGrouping(true);
 
 ## Boost
 
-To draw a series in boost mode, call {api:anychart.charts.Cartesian#boostEnabled}boostEnabled(){api} with `true`; `false` keeps it in SVG. By default, the value is `null`: a line, column, bar or marker series switches to boost mode by itself when it has more points than {api:anychart.charts.Cartesian#boostThreshold}boostThreshold(){api} (5000) and is the only series of its plot. The other series types are drawn in boost mode only with `boostEnabled(true)`.
+To draw a series in boost mode, call {api:anychart.charts.Cartesian#boostEnabled}boostEnabled(){api} with `true`; `false` keeps it in SVG.
+
+Without this call, boost mode switches on by itself for a line, column, bar or marker series that has more points than {api:anychart.charts.Cartesian#boostThreshold}boostThreshold(){api} sets (5000 by default) and is the only series on its plot. Series of other types are drawn in boost mode only when you enable it.
 
 ```
 // always boost, regardless of point count
