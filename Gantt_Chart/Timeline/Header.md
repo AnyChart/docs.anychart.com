@@ -194,7 +194,7 @@ In the sample below, you can switch the label overflow mode of the week level:
 ```
 // set the format and the label overflow mode of the first level
 var header = chart.getTimeline().header();
-header.level(0).formats(["'Week 'ww' of 'yyyy"]);
+header.level(0).formats(["'Week 'ww', 'MMM' 'yyyy"]);
 header.level(0).labelOverflow("resolve");
 ```
 
