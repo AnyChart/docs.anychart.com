@@ -184,10 +184,10 @@ chart.column(seriesData_2);
 chart.line(seriesData_3);
 ```
 
-By default, unstackable series, such as line, marker, and range area, are not included in the percentages of a percent stack:
+In a percent stack, unstackable series, such as line, marker, and range area, are not included in the percentages:
 
 * the stacked series fill the full height of the scale;
-* the Y scale stays from 0 to 100;
+* the Y scale is from 0 to 100;
 * a value of an unstackable series beyond this range is clipped.
 
 To include unstackable series in the percentages, use the {api:anychart.charts.Cartesian#percentStackExcludesUnstackable}percentStackExcludesUnstackable(){api} method with `false` as the parameter. In this case, the shares of the stacked series change, and the Y scale can extend beyond 0 to 100.
