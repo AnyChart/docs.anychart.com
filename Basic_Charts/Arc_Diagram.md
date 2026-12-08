@@ -365,9 +365,7 @@ Both methods work on a chart that is already drawn. In the sample below, the con
 
 The {api:anychart.charts.ArcDiagram#nodesSpan}nodesSpan(){api} method sets how much of the node line the row of nodes takes: a number is a length in pixels, a string such as `"60%"` is a share of the line (`"85%"` by default). The rest of the line widens the gaps between the nodes.
 
-The {api:anychart.charts.ArcDiagram#nodeSpacing}nodeSpacing(){api} method sets the gap between neighboring nodes: a number or a string such as `"40px"` is a length in pixels, a string such as `"10%"` is a share of the node line (30 pixels by default). When the nodes and the gaps do not fit into the span, the gaps keep the node spacing and the nodes are drawn smaller; a row too dense even for that is drawn with narrower gaps inside the chart.
-
-To shrink the gaps together with the nodes instead, call {api:anychart.charts.ArcDiagram#keepNodeSpacing}keepNodeSpacing(){api} with `false`.
+The {api:anychart.charts.ArcDiagram#nodeSpacing}nodeSpacing(){api} method sets the gap between neighboring nodes: a number or a string such as `"40px"` is a length in pixels, a string such as `"10%"` is a share of the node line (30 pixels by default). When the row does not fit into the span, the nodes are drawn smaller and the gaps are kept; to let the gaps shrink with the nodes, call {api:anychart.charts.ArcDiagram#keepNodeSpacing}keepNodeSpacing(){api} with `false`.
 
 The {api:anychart.charts.ArcDiagram#curvature}curvature(){api} method sets the height of the links: values below 1 flatten them, values above 1 make them taller (1 by default).
 
@@ -388,7 +386,7 @@ function changeNodesSpan(value) {
 }
 ```
 
-These methods work on a chart that is already drawn. In the sample below, the sliders set the span, the curvature, and the node spacing, and the checkbox keeps the spacing or lets it shrink; the links stay below the node line:
+These methods work on a chart that is already drawn. In the sample below, the sliders set the span, the curvature, and the node spacing, and the checkbox lets the gaps shrink with the nodes; the links stay below the node line:
 
 {sample}BCT\_Arc\_Diagram\_11{sample}
 
@@ -435,21 +433,7 @@ chart.listen("pointClick", function (e) {
 });
 ```
 
-A `pointClick` listener that returns `false` cancels the selection of the clicked node or link.
-
-After a click changes the selection, the chart dispatches `pointsSelect`. To read the selection, use {api:anychart.charts.ArcDiagram#getSelectedPoints}getSelectedPoints(){api}: it returns the selected links as points, and a selected node is represented by its links. The {api:anychart.core.Point#getIndex}getIndex(){api} method of a point returns the index of the link's data row:
-
-```
-// list the data rows of the selected links
-chart.listen("pointsSelect", function () {
-  var points = chart.getSelectedPoints();
-  var rows = [];
-  for (var i = 0; i < points.length; i++) {
-    rows.push(points[i].getIndex());
-  }
-  document.getElementById("selectedValue").value = rows.length ? rows.join(", ") : "none";
-});
-```
+After a click changes the selection, the chart dispatches `pointsSelect`, and {api:anychart.charts.ArcDiagram#getSelectedPoints}getSelectedPoints(){api} returns the selected links as points; a selected node is represented by its links.
 
 In the sample below, click a node or a link to see it and the data rows of the selected links above the chart:
 
