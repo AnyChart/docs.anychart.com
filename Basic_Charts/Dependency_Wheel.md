@@ -96,7 +96,7 @@ Pass the data to the {api:anychart#dependencyWheel}anychart.dependencyWheel(){ap
 * `to` — the name of the target node
 * `weight` — the weight of the link, which sets its thickness; a negative weight is drawn only as described in [Negative Weights](#negative_weights)
 
-A row is skipped without an error when `from` or `to` is empty or when its weight is zero or not a number. A row whose `from` equals its `to` is drawn only as a [self-link](#self-links).
+A row is skipped when `from` or `to` is empty or when its weight is zero or not a number. A row whose `from` equals its `to` is drawn only as a [self-link](#self-links).
 
 The same node name can appear in the `from` field of one row and in the `to` field of another. It is still one node, and it works as both a source and a target. Its arc shows the total of its incoming and outgoing flows. In the sample below, `Tokyo` works this way: its arc covers the flights arriving from `Paris` together with those departing to `NYC` and `Dubai`.
 
@@ -123,18 +123,14 @@ var chart = anychart.dependencyWheel(mapping);
 
 #### Link End Widths
 
-A link can have a different width at each end. To set the widths, add two optional fields to the row:
-
-* `fromWeight` — the width of the link at its source node
-* `toWeight` — the width of the link at its target node
-
-An end without a numeric value takes the `weight` of the row. The arc of a node sums the widths of the link ends that meet it:
+A link can be narrower at one end: the optional `fromWeight` and `toWeight` fields of a row set its width at the source and at the target node, and an end without its own value takes the `weight`:
 
 ```
 {from: "Paris", to: "Tokyo", weight: 18, toWeight: 9},
+{from: "Tokyo", to: "NYC", weight: 10, fromWeight: 4},
 ```
 
-In the sample below, the link from `Paris` to `Tokyo` is half as wide at `Tokyo`, and the link from `Tokyo` to `NYC` is narrower at `Tokyo`:
+In the sample below, the link from `Paris` to `Tokyo` is narrower at `Tokyo`, and the link from `Tokyo` to `NYC` is narrower at `Tokyo`:
 
 {sample}BCT\_Dependency\_Wheel\_15{sample}
 
@@ -159,14 +155,12 @@ chart.nodeWidth(30);
 
 #### Node Sizes
 
-By default, the arc of a node is as long as the sum of the weights of its links. To give a node an arc size of its own, use the {api:anychart.charts.DependencyWheel#nodes}nodes(){api} method. It takes an object of node names and sizes, in the units of the data weights:
+The arc of a node is as long as the sum of the weights of its links: with weights 18, 14 and 8, the arc of the node is 40. To set this number yourself, pass an object of node names and sizes to the {api:anychart.charts.DependencyWheel#nodes}nodes(){api} method; a size larger than the sum of the links leaves part of the arc empty, a smaller one narrows the links to fit:
 
 ```
 // set the arc sizes of two nodes: Paris gets less than its links, Cairo gets more
 chart.nodes({Paris: {size: 20}, Cairo: {size: 20}});
 ```
-
-When the size is larger than the links of the node, the end of the arc stays empty. When it is smaller, the links are narrowed to fit the arc. A node without an entry is sized by its links, and {api:anychart.charts.DependencyWheel#sortOrder}sortOrder(){api} still ranks the nodes by the weights of their links.
 
 In the sample below, the arc of `Paris` is shorter than its links and the arc of `Cairo` is longer:
 
@@ -194,7 +188,7 @@ In the sample below, the label of each city shows its flights:
 
 #### Label Position
 
-A node label has three positions, set with `labels().position()`: `"circular"`, the default, bends the label along the ring; `"tangential"` draws it as a straight line of text beside the ring; `"radial"` runs it outward from the center, along the ray of its node. The ray sets the direction of a radial label, so the `rotation()` setting of the labels does not apply to it. The ring leaves room for the radial labels on each side, and a label that does not fit is hidden unless {api:anychart.charts.DependencyWheel#dropOverlappedLabels}dropOverlappedLabels(){api} is `false`, so keep the text of radial labels short:
+A node label can be placed in three ways with `labels().position()`: `"circular"` (default) bends it along the ring, `"tangential"` draws it as straight text beside the ring, `"radial"` runs it outward from the center. Radial labels take room from the ring, so keep their text short; a label that does not fit is hidden:
 
 ```
 // run the node labels outward from the center and name the airports by their codes
@@ -202,22 +196,7 @@ chart.node().normal().labels().position("radial");
 chart.node().normal().labels().format(airportCode);
 ```
 
-The position works on a chart that is already drawn, so a control can switch it, and the text can follow the position:
-
-```
-// place the node labels and fit the text to the position: the city along the ring or beside it, the airport code outward from the center
-function changeLabelPosition(value) {
-  var labels = chart.node().normal().labels();
-  if (value == "radial") {
-    labels.format(airportCode);
-  } else {
-    labels.format("{%name}");
-  }
-  labels.position(value);
-}
-```
-
-In the sample below, the radios switch the position of the labels: the city along the ring or beside it, the airport code outward from the center:
+In the sample below, the radios switch the position of the labels; the radial position shows the airport codes:
 
 {sample}BCT\_Dependency\_Wheel\_12{sample}
 
@@ -285,7 +264,7 @@ chart.link().selected().fill(function () {
 });
 ```
 
-By default, a link has no stroke. To outline the links, use the {api:anychart.core.StateSettings#stroke}stroke(){api} method. A stroke of the normal state also applies to the hovered and selected states unless they set their own:
+To outline the links, use the {api:anychart.core.StateSettings#stroke}stroke(){api} method; by default, a link has no stroke. A stroke of the normal state applies to the hovered and selected states too, unless they set their own:
 
 ```
 // outline the links: the hovered and selected states keep this stroke
@@ -313,7 +292,7 @@ The {api:anychart.charts.DependencyWheel#colorMode}colorMode(){api} method sets 
 
 The mode sets only the base color of the links. The nodes keep their palette colors in every mode (see [Node Colors](#node_colors)).
 
-By default, the color of a node is the fill the node is painted with, so a node colored with `node().fill()` passes that color to its links. To color the links by the palette colors of the nodes instead, call the {api:anychart.charts.DependencyWheel#linkColorFromNode}linkColorFromNode(){api} method with `false`.
+The color of a node is the fill it is painted with, so a node colored with `node().fill()` passes that color to its links. To color the links by the palette colors of the nodes instead, call the {api:anychart.charts.DependencyWheel#linkColorFromNode}linkColorFromNode(){api} method with `false`.
 
 The mode works on a chart that is already drawn, so a control can switch it without rebuilding the chart. Use the buttons in the sample below to compare all four results:
 
@@ -332,15 +311,7 @@ function changeColorMode(value) {
 
 #### Link Labels
 
-Link [labels](../Common_Settings/Labels) are hidden by default. Turning them on in the normal state shows a label on every link at once, each one on its own link. This works well when there are only a few links. When there are many, use the [link tooltip](#link_tooltip) instead.
-
-To place the labels along their links, use the `position()` setting of the {api:anychart.core.dependencyWheel.elements.Link#labels}labels(){api}:
-
-* `"start"` (default) — near the source node
-* `"middle"` — in the middle of the link
-* `"end"` — near the target node
-
-The `labelPosition` field of a data row takes the same values and overrides the setting for the label of its link:
+Link [labels](../Common_Settings/Labels) are hidden by default; enable them in the normal state to show a label on every link. The `position()` setting of the {api:anychart.core.dependencyWheel.elements.Link#labels}labels(){api} places them at the `"start"` of the link, by the source node (default), in the `"middle"`, or at the `"end"`, by the target node; the `labelPosition` field of a data row overrides it for one link:
 
 ```
 // show the weekly flights on every link
@@ -355,7 +326,7 @@ In the sample below, the radios move the labels along their links:
 
 #### Link Arrows
 
-To end each link with an arrowhead at its target node, use the {api:anychart.core.dependencyWheel.elements.Link#arrow}arrow(){api} method. Arrowheads are off by default. By default, the height of an arrowhead follows the width of the link end, and the `size` field of an object, such as `{size: 12}`, sets the height in pixels. The hovered and selected states can set arrowheads of their own:
+To end each link with an arrowhead at its target node, use the {api:anychart.core.dependencyWheel.elements.Link#arrow}arrow(){api} method; by default, arrowheads are off. The height of an arrowhead follows the width of the link end; the `size` field of an object, such as `{size: 12}`, sets it in pixels. The hovered and selected states can set arrowheads of their own:
 
 ```
 // end each link with an arrowhead at its target node
@@ -368,37 +339,24 @@ In the sample below, every link points to its target node:
 
 #### Self-Links
 
-A row whose `from` equals its `to` describes a link from a node to itself. Such rows are not drawn by default. To draw them as loops on the arc of their node, use the {api:anychart.charts.DependencyWheel#selfLinks}selfLinks(){api} method:
+A row whose `from` equals its `to` is a link from a node to itself. Such rows are drawn only with {api:anychart.charts.DependencyWheel#selfLinks}selfLinks(){api} set to `true`, as a loop on the arc of the node:
 
 ```
-// draw the row from Tokyo to Tokyo as a loop
+// draw the rows from a team to itself as loops
 chart.selfLinks(true);
 ```
 
-The weight of a loop counts once in the arc of its node. A loop takes its width from `fromWeight` or `weight`, and the `toWeight` field does not apply to it. Selection, hovering, tooltips and labels treat a loop like any other link.
-
-In the sample below, the loop of `Tokyo` bends inside the ring:
+In the sample below, the tickets a team handles itself are the loops:
 
 {sample}BCT\_Dependency\_Wheel\_19{sample}
 
 #### Negative Weights
 
-By default, a row with a negative weight is not drawn, and the console warns how many rows were dropped. To draw such rows, use the {api:anychart.charts.DependencyWheel#negativeMode}negativeMode(){api} method:
-
-* `"ignore"` (default) — the row is not drawn
-* `"hatch"` — the link keeps its usual color and gets a hatch pattern
-* `"fill"` — the link is drawn with a separate negative fill
-
-In the `"hatch"` and `"fill"` modes, the width of a link is the absolute value of its weight, and its direction stays from `from` to `to`. To set the fill, stroke and hatch pattern of these links, use the {api:anychart.core.dependencyWheel.elements.Link#negative}negative(){api} method of the links:
+A row with a negative weight is not drawn, and the console warns about it. To draw such rows, set {api:anychart.charts.DependencyWheel#negativeMode}negativeMode(){api} to `"hatch"`, a hatch pattern over the usual color, or `"fill"`, a separate fill; the width of the link is the absolute value of its weight. The {api:anychart.core.dependencyWheel.elements.Link#negative}negative(){api} method of the links sets the fill, stroke and hatch pattern of these links:
 
 ```
 // draw the links with a negative weight with a hatch pattern
 chart.negativeMode("hatch");
-
-// choose how the links with a negative weight are drawn
-function changeNegativeMode(value) {
-  chart.negativeMode(value);
-}
 ```
 
 In the sample below, the routes that lost flights have negative weights, and the radios switch the mode:
@@ -503,23 +461,11 @@ function byDataOrder(node1, node2) {
 
 #### Link Ends Order
 
-The {api:anychart.charts.DependencyWheel#linkSortOrder}linkSortOrder(){api} method sets the order of the link ends along the arc of each node:
-
-* `"data"` (default) — in the order of the data rows
-* `"asc"` — by weight, from smallest to largest
-* `"desc"` — by weight, from largest to smallest
-* a function — your own compare function of two link ends, like the callback passed to `Array.sort`
-
-The two ends of a link are ordered independently, each inside its own node:
+The {api:anychart.charts.DependencyWheel#linkSortOrder}linkSortOrder(){api} method orders the link ends along the arc of each node: `"data"` (default) keeps the order of the data rows, `"asc"` and `"desc"` sort them by weight, and a compare function of two link ends sorts them your way:
 
 ```
 // order the link ends on each node arc from the largest weight to the smallest
 chart.linkSortOrder("desc");
-
-// order the link ends on each node arc
-function changeLinkSortOrder(value) {
-  chart.linkSortOrder(value);
-}
 ```
 
 In the sample below, the radios switch the order of the link ends:
@@ -528,9 +474,7 @@ In the sample below, the radios switch the order of the link ends:
 
 ### Events
 
-Nodes and links dispatch the point [events](../Common_Settings/Event_Listeners): `pointClick`, `pointDblClick`, `pointMouseDown`, `pointMouseUp`, `pointMouseOver`, `pointMouseOut` and `pointMouseMove`. To handle them, use the {api:anychart.charts.DependencyWheel#listen}listen(){api} method. The `elementType` field of the event is `"node"` or `"link"`. For a node, the event carries `nodeId`. For a link, it carries `from`, `to` and `weight`. A `pointClick` listener that returns `false` cancels the selection of the clicked element.
-
-After a click changes the selection, the chart dispatches `pointsSelect`. The {api:anychart.charts.DependencyWheel#getSelectedPoints}getSelectedPoints(){api} method returns the selected links as points: a link that is selected itself or that ends in a selected node. A node is not a point. The {api:anychart.core.Point#getIndex}getIndex(){api} method of a point returns the index of its data row:
+Nodes and links dispatch the point [events](../Common_Settings/Event_Listeners), such as `pointClick` and `pointMouseOver`; the `elementType` field of an event is `"node"` or `"link"`, a node event carries `nodeId`, a link event `from`, `to` and `weight`. A click that changes the selection also dispatches `pointsSelect`, and {api:anychart.charts.DependencyWheel#getSelectedPoints}getSelectedPoints(){api} returns the selected links:
 
 ```
 // show the number of selected links in the title

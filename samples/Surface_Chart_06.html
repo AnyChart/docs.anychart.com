@@ -9,6 +9,7 @@
     <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-surface.min.js"></script>
     <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
     <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <script src="https://cdn.anychart.com/csv-data/csco-daily.js"></script>
     
     <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css" />
     
@@ -35,8 +36,6 @@
                 chart.zAxis().ticks().stroke("1 lightgray");    
                 chart.xAxis().labels(false);
                 chart.yAxis().labels(false);
-                // draw the y-axis on the far edge of the floor
-                chart.yAxis().plane('far');
               
                 // configure grids
                 gridStroke = {color: 'lightgray', thickness: 1, dash: '5 5'};

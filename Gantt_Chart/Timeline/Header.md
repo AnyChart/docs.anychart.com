@@ -170,6 +170,8 @@ A format can be either a date-time pattern or a function that returns the label 
 
 In a week level, the `ww` pattern shows the number of the week a cell covers, counted from the first day of the week set in the locale.
 
+When none of the formats fits the cell, the label is cut at the cell edge; the {api:anychart.core.gantt.TimeLineHeader.LevelWrapper#labelOverflow}labelOverflow(){api} method of the level can shrink its font instead.
+
 In the sample below, the week level has a function and a pattern as its formats:
 
 ```
@@ -184,23 +186,6 @@ header.level(0).formats([
 ```
 
 {sample :height 220}GANTT\_Timeline\_Header\_10{sample}
-
-### Label Overflow
-
-By default, a label that is wider than its cell is drawn at its full size and clipped by the cell.
-
-To fit such labels, call the {api:anychart.core.gantt.TimeLineHeader.LevelWrapper#labelOverflow}labelOverflow(){api} method of the level with the `"resolve"` value. The font of the shortest format is reduced to fit the cell, and if the label still does not fit, the level shows no labels.
-
-In the sample below, you can switch the label overflow mode of the week level:
-
-```
-// set the format and the label overflow mode of the first level
-var header = chart.getTimeline().header();
-header.level(0).formats(["'Week 'ww' of 'yyyy"]);
-header.level(0).labelOverflow("resolve");
-```
-
-{sample :height 250}GANTT\_Timeline\_Header\_11{sample}
 
 ## Level Height
 

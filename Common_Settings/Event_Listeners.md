@@ -190,8 +190,6 @@ There are a lot of event types which are broken to two categories: mouse-oriente
 </tbody>
 </table>
 
-A pie chart fires the hover event of a slice each time the pointer enters the slice, also from a neighboring slice or from the chart background.
-
 ### Mouse-Related
 
 Mouse-Related events provide no information about the point. 

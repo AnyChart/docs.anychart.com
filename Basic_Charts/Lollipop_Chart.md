@@ -184,14 +184,7 @@ series.labels().enabled(true);
 series.labels().format("{%value}");
 ```
 
-To show two labels per point, one on each side of the head, pass `"rangeMode"` to {api:anychart.core.ui.LabelsFactory#position}position(){api}. Both labels stand at the head for positive and negative values, in column and bar orientation:
-
-```
-// show two labels per point, one on each side of the head
-series.labels().position("rangeMode");
-```
-
-In the sample below, each label shows the value of its point, and the radio buttons switch between one and two labels per point:
+In the sample below, each label shows the value of its point:
 
 {sample}BCT\_Lollipop\_Chart\_05{sample}
 

@@ -22,11 +22,11 @@
 <body>
 <div id="controls">
     <label>Smallest
-        <input type="range" min="2" max="20" step="2" value="4" oninput="changeMinNodeSize(this.value)">
+        <input type="range" id="minNodeSizeInput" min="2" max="20" step="2" value="4" oninput="changeMinNodeSize(this.value)">
         <output id="minNodeSizeValue">4</output>
     </label>
     <label>Largest
-        <input type="range" min="6" max="40" step="2" value="24" oninput="changeMaxNodeSize(this.value)">
+        <input type="range" id="maxNodeSizeInput" min="6" max="40" step="2" value="24" oninput="changeMaxNodeSize(this.value)">
         <output id="maxNodeSizeValue">24</output>
     </label>
     <label><input type="checkbox" onclick="changeScaleNodeSizes(this.checked)" checked> scale node sizes</label>
@@ -76,6 +76,9 @@ function changeMaxNodeSize(value) {
 // map the weights into the bounds, or only keep the weighted sizes within them
 function changeScaleNodeSizes(enabled) {
   chart.scaleNodeSizes(enabled);
+  // the bounds matter only when the sizes are scaled into them
+  document.getElementById("minNodeSizeInput").disabled = !enabled;
+  document.getElementById("maxNodeSizeInput").disabled = !enabled;
 }
 </script>
 </body>

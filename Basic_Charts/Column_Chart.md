@@ -209,7 +209,7 @@ var series2 = chart.column(seriesData_2);
 
 #### Zero Points
 
-By default, a point whose value is 0 is drawn. To hide such points, pass `false` to the {api:anychart.core.cartesian.series.Column#zeroPointsVisible}zeroPointsVisible(){api} method of the series. A hidden zero point has no column and no label, and the other columns keep their places. A point without a value (`null`) is not a zero point.
+To hide the points whose value is 0, pass `false` to the {api:anychart.core.cartesian.series.Column#zeroPointsVisible}zeroPointsVisible(){api} method of the series: a hidden zero point has no column and no label, and the other columns keep their places. A point without a value (`null`) is not a zero point.
 
 ### Padding
 

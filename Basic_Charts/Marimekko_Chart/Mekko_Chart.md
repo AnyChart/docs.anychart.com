@@ -117,7 +117,7 @@ Changing the X-scale will convert Mekko chart into usual [percent stacked column
 
 Padding between points is a special setting in Mekko charts, it is controlled with {api:anychart.charts.Mekko#pointsPadding}pointsPadding(){api} method and sets the distance between elements (tiles), it serves only aesthetic purpose and it is set to different default values in [Mekko](#mekko), [Bar Mekko](Bar_Mekko_Chart), and [Mosaic](Mosaic_Chart) constructors.
 
-The padding shrinks each point toward its middle, so neighboring points are separated by a gap and do not overlap. Points shrink the same way in a [vertical chart](#vertical_marimekko_chart) and in a chart with an inverted Y-scale.
+The padding shrinks each point toward its middle, so neighboring points are separated by a gap and do not overlap.
 
 ### Appearance
 

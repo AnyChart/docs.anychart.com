@@ -91,7 +91,7 @@ var tooltip = chart.tooltip();
 tooltip.displayMode("union");
 ```
 
-By default, a series that has no value at the hovered argument is left out of the tooltip. To include such a point, use the {api:anychart.core.ui.Tooltip#showMissing}showMissing(){api} method. In the {api:anychart.core.ui.Tooltip#format}format(){api} function, such a point has the `null` value, and the `isMissing` field tells it from an ordinary point:
+To show in the tooltip a series that has no value at the hovered argument, use the {api:anychart.core.ui.Tooltip#showMissing}showMissing(){api} method; by default, such a series is left out. In the {api:anychart.core.ui.Tooltip#format}format(){api} function, such a point has the `null` value, and the `isMissing` field tells it from an ordinary point:
 
 ```
 // show the points without a value
@@ -102,7 +102,7 @@ tooltip.format(function () {
 });
 ```
 
-With the default format, the line of a point without a value is empty. The setting works with the `"by-x"` hover mode.
+With the default format, the line of such a point is empty. The setting works with the `"by-x"` hover mode.
 
 In the sample below, the tooltip shows "no data" for the series that has no value at the hovered argument:
 

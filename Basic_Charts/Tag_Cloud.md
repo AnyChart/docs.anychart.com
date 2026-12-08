@@ -203,14 +203,14 @@ chart.normal().fontWeight(600);
 
 #### Long Words
 
-By default, a word that does not fit in the cloud at its font size is omitted. To show such a word in a smaller font instead, use the {api:anychart.charts.TagCloud#fitLongWords}fitLongWords(){api} method with `true`:
+To show a word that does not fit in the cloud at its font size in a smaller font, use the {api:anychart.charts.TagCloud#fitLongWords}fitLongWords(){api} method with `true`; by default, such a word is omitted:
 
 ```
 // shrink a word that does not fit instead of omitting it
 chart.fitLongWords(true);
 ```
 
-The font size of the word is reduced step by step, and at the smallest size the other [angles](#angles) of the chart are tried. A word that fits at no size is still omitted. A word with a font size set in the normal state is not shrunk, only turned to another angle. The words that fit keep their places.
+The font size of the word is reduced step by step, and at the smallest size the other [angles](#angles) of the chart are tried. A word that fits at no size is omitted. A word with a font size set in the normal state is not shrunk, only turned to another angle.
 
 In the sample below, clear the checkbox to see the long word omitted:
 

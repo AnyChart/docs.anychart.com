@@ -11,18 +11,10 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
 
     <style>
-        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
-        body { display: flex; flex-direction: column; }
-        #controls { padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; }
-        #container { flex: 1; }
+        html, body, #container { width: 100%; height: 100%; margin: 0; padding: 0; }
     </style>
 </head>
 <body>
-<div id="controls">
-    <span>Labels:</span>
-    <label><input type="radio" name="position" onclick="changePosition('value')"> one per point</label>
-    <label><input type="radio" name="position" onclick="changePosition('rangeMode')" checked> two per point</label>
-</div>
 <div id="container"></div>
 <script>
 anychart.onDocumentReady(function () {
@@ -42,24 +34,17 @@ anychart.onDocumentReady(function () {
   chart.title("Lollipop Chart: Labels");
 
   // create a lollipop series and set the data
-  series = chart.lollipop(data);
+  var series = chart.lollipop(data);
   // enable the series labels
   series.labels().enabled(true);
   // show the value of the point
   series.labels().format("{%value}");
-  // show two labels per point, one on each side of the head
-  series.labels().position("rangeMode");
 
   // set the container id
   chart.container("container");
   // initiate drawing the chart
   chart.draw();
 });
-
-// set the position of the labels
-function changePosition(value) {
-  series.labels().position(value);
-}
 </script>
 </body>
 </html>

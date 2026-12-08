@@ -30,7 +30,7 @@
         <output id="curvatureValue">0.8</output>
     </label>
     <label>Node spacing
-        <input type="range" min="0" max="20" step="1" value="10" oninput="changeNodeSpacing(this.value)">
+        <input type="range" id="nodeSpacingInput" min="0" max="20" step="1" value="10" oninput="changeNodeSpacing(this.value)">
         <output id="nodeSpacingValue">10%</output>
     </label>
     <label><input type="checkbox" onclick="changeKeepNodeSpacing(this.checked)" checked> keep node spacing</label>
@@ -89,6 +89,8 @@ function changeNodeSpacing(value) {
 // keep the gaps and shrink the nodes, or shrink both, when the row does not fit
 function changeKeepNodeSpacing(enabled) {
   chart.keepNodeSpacing(enabled);
+  // the spacing is read only while it is kept
+  document.getElementById("nodeSpacingInput").disabled = !enabled;
 }
 </script>
 </body>

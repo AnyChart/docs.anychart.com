@@ -97,12 +97,6 @@ Below this you can see how your full web page code should look like.
 
 Also, you can copy and paste this code to a file on your computer and run it in browser to see how it works.  
   
-## Content Security Policy
-
-Charts work on pages whose Content Security Policy does not allow inline styles, for example a policy with `style-src 'self'`.
-
-Such a policy also blocks the *style* attribute in the markup of the page. To size the container on such a page, set its *width* and *height* in an external style sheet instead of the *style* attribute.
-
 ## Further Steps
 
 ### Learn more

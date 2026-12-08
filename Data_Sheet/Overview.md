@@ -177,7 +177,7 @@ You do not have to declare the columns. With no setup the grid makes one column 
 
 An automatic column also gets an automatic data type. That is why `1200` appears as `1,200` in the sample below. This is **not** true once you declare the columns yourself - see [Data Types and Formats](Columns#data_types_and_formats).
 
-By default, a field that first appears in a later row gets no column. To build the automatic columns from more rows, use the {api:anychart.charts.DataSheet#autoColumnScan}autoColumnScan(){api} method with the number of rows to scan. The columns follow the order in which their fields first appear, and `Infinity` scans every row:
+The automatic columns are built from the keys of the first row, so a field that first appears in a later row gets no column. To build them from more rows, pass the number of rows to the {api:anychart.charts.DataSheet#autoColumnScan}autoColumnScan(){api} method; `Infinity` scans every row, and the columns follow the order in which their fields first appear:
 
 ```
 chart.autoColumnScan(value ? Infinity : 1);
