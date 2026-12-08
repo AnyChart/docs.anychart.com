@@ -23,7 +23,7 @@ AnyChart allows you to specify some visual settings of your chart: for example, 
 
 You can find more information in the [Appearance Settings](../Appearance_Settings) and [States](../Common_Settings/Interactivity/States) aticles as well as articles about particular chart types.
 
-To set the hatch fill in code, pass a function to {api:anychart.core.StateSettings#hatchFill}hatchFill(){api}: inside it, the hatch fill from the palette is available as `this.sourceHatchFill`.
+If you pass a function to {api:anychart.core.StateSettings#hatchFill}hatchFill(){api}, the hatch fill the chart assigns to the point from the palette is available inside the function as `this.sourceHatchFill`.
 
 In the sample below, there is an Area and two Line series with appearance settings (fill, hatch fill, stroke) configured in all states :
 
@@ -35,9 +35,7 @@ var series1 = chart.area(seriesData_1);
 series1.normal().fill("#04b4ae", 0.3);
 series1.hovered().fill("#04b4ae", 0.1);
 series1.selected().fill("#04b4ae", 0.5);
-series1.normal().hatchFill(function () {
-  return this.sourceHatchFill;
-});
+series1.normal().hatchFill("zig-zag", "#808080", 1, 15);
 series1.hovered().hatchFill("zig-zag", "#808080", 1, 15);
 series1.selected().hatchFill("zig-zag", "#808080", 1, 15);
 series1.normal().stroke("#04b4ae");
