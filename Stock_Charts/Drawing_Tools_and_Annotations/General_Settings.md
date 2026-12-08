@@ -143,7 +143,7 @@ chart.listen("annotationMouseOver", function (e) {
 });
 ```
 
-An annotation can show a tooltip while the pointer is over it. By default, the tooltip is disabled. To enable it, use the {api:anychart.core.annotations.Base#tooltip}tooltip(){api} method. By default, the tooltip shows the annotation type and the anchors of the annotation. To change the text, use the {api:anychart.core.ui.Tooltip#format}format(){api} method: the format function reads the annotation type, the anchors, such as `xAnchor` and `valueAnchor`, and the annotation itself:
+To show a tooltip while the pointer is over an annotation, enable it with the {api:anychart.core.annotations.Base#tooltip}tooltip(){api} method; by default, it is disabled. The tooltip shows the annotation type and the anchors of the annotation. To change the text, use the {api:anychart.core.ui.Tooltip#format}format(){api} method: the format function reads the annotation type, the anchors, such as `xAnchor` and `valueAnchor`, and the annotation itself:
 
 ```
 ellipse.tooltip().enabled(true);

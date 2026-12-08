@@ -187,9 +187,7 @@ header.level(0).formats([
 
 ### Label Overflow
 
-By default, a label that is wider than its cell is drawn at its full size and clipped by the cell.
-
-To fit such labels, call the {api:anychart.core.gantt.TimeLineHeader.LevelWrapper#labelOverflow}labelOverflow(){api} method of the level with the `"resolve"` value. The font of the shortest format is reduced to fit the cell, and if the label still does not fit, the level shows no labels.
+To fit a label that is wider than its cell, call the {api:anychart.core.gantt.TimeLineHeader.LevelWrapper#labelOverflow}labelOverflow(){api} method of the level with the `"resolve"` value: the font of the shortest format is reduced to fit the cell, and if the label does not fit even then, the level shows no labels. By default, such a label is drawn at its full size and clipped by the cell.
 
 In the sample below, you can switch the label overflow mode of the week level:
 

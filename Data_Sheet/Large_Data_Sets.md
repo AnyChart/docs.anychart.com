@@ -13,7 +13,7 @@ To change how virtual scrolling works, call {api:anychart.charts.DataSheet#virtu
 * {api:anychart.core.dataSheet.VirtualScroll#enabled}enabled(false){api} - renders every row at once. Use it only for small grids, or when you need the whole table in the page for printing or testing
 * {api:anychart.core.dataSheet.VirtualScroll#columns}columns(true){api} - keeps in the page only the columns in the horizontal view, the same buffer of columns on each side, the pinned columns and the checkbox column. Use it for grids with many columns. By default, every column is rendered
 
-With `columns(true)`, the columns left out keep their width in the horizontal scroll range and are rendered as you scroll to them. Columns also keep their configured width instead of narrowing when the row overflows. The setting has no effect while header groups are defined.
+With `columns(true)`, the columns left out keep their width in the horizontal scroll range and are rendered as you scroll to them. Columns keep their configured width when the row overflows. The setting has no effect while header groups are defined.
 
 To show the first rows of a big render at once, use the {api:anychart.charts.DataSheet#progressiveRowThreshold}progressiveRowThreshold(){api} method. When more rows than the threshold are rendered at the same time, the first rows appear immediately and the rest in the following animation frames. The rows counted are the rows of the visible window, or every row when virtual scrolling is disabled. By default, the threshold is `null` and all rows are rendered in a single pass.
 

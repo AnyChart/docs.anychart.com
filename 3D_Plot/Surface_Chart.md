@@ -147,13 +147,13 @@ chart.xAxis().labels(false);
 chart.yAxis().labels(false);
 ```
 
-By default, the Y-axis is drawn on the floor edge closest to the viewer. To draw it on the opposite edge of the floor, call the {api:anychart.core.axes.Surface#plane}plane(){api} method of the Y-axis with the `'far'` value:
+To draw the Y-axis on the far edge of the floor, call the {api:anychart.core.axes.Surface#plane}plane(){api} method of the Y-axis with the `'far'` value; by default, the axis is drawn on the edge closest to the viewer:
 
 ```
 chart.yAxis().plane('far');
 ```
 
-The axis title remains at the bottom of the chart. Only the Y-axis has this setting.
+The axis title is drawn at the bottom of the chart in both cases. Only the Y-axis has this setting.
 
 ### Grids
 
