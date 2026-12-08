@@ -50,16 +50,9 @@ anychart.onDocumentReady(function () {
     chart.container("container");
     chart.draw();
 
-    // get the DOM elements of the chart, the title, the legend and the first series, and style them with CSS
-    chart.getDomElement().style.cursor = "crosshair";
-    chart.title().getDomElement().style.transform = "skewX(-12deg)";
-    series1.getDomElement().style.animation = "pulse 1.5s ease-in-out infinite";
-    // dim the legend and show it in full when the pointer is over it
-    var legendElement = chart.legend().getDomElement();
-    legendElement.style.transition = "opacity 0.3s";
-    legendElement.style.opacity = "0.4";
-    legendElement.addEventListener("mouseenter", function () { legendElement.style.opacity = "1"; });
-    legendElement.addEventListener("mouseleave", function () { legendElement.style.opacity = "0.4"; });
+    // get the DOM element of the first series and animate it with CSS
+    var seriesElement = series1.getDomElement();
+    seriesElement.style.animation = "pulse 1.5s ease-in-out infinite";
 });
 </script>
 </body>
