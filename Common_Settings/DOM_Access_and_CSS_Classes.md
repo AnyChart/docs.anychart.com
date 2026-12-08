@@ -13,15 +13,15 @@ The element is the root SVG group (`g`) of the component, and you can style or q
 
 ```
 chart.getDomElement().style.cursor = "crosshair";
-chart.title().getDomElement().style.letterSpacing = "3px";
-chart.legend().getDomElement().style.filter = "grayscale(1)";
+chart.title().getDomElement().style.transform = "skewX(-12deg)";
 series1.getDomElement().style.animation = "pulse 1.5s ease-in-out infinite";
+legendElement.style.opacity = "0.4";
 ```
 
 The method returns `null` until the chart is drawn on the page and after the chart is disposed.
 A redraw keeps the element and the styles set on it.
 
-In the sample below, the chart gets a crosshair cursor, the title a wider letter spacing, the legend a grayscale filter, and the first series a CSS animation defined in the style sheet of the page:
+In the sample below, the chart gets a crosshair cursor, the title is slanted, the first series pulses with a CSS animation defined in the style sheet of the page, and the legend is dimmed until the pointer is over it:
 
 {sample}CMN\_DOM\_Access\_01{sample}
 
