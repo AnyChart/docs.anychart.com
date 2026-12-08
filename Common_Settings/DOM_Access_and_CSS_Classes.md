@@ -12,14 +12,16 @@ The title, the legend and the series have the same method.
 The element is the root SVG group (`g`) of the component, and you can style or query it directly:
 
 ```
-var seriesElement = series1.getDomElement();
-seriesElement.style.animation = "pulse 1.5s ease-in-out infinite";
+chart.getDomElement().style.cursor = "crosshair";
+chart.title().getDomElement().style.letterSpacing = "3px";
+chart.legend().getDomElement().style.filter = "grayscale(1)";
+series1.getDomElement().style.animation = "pulse 1.5s ease-in-out infinite";
 ```
 
 The method returns `null` until the chart is drawn on the page and after the chart is disposed.
 A redraw keeps the element and the styles set on it.
 
-In the sample below, the DOM element of the first series is given a CSS animation defined in the style sheet of the page, and the series pulses:
+In the sample below, the chart gets a crosshair cursor, the title a wider letter spacing, the legend a grayscale filter, and the first series a CSS animation defined in the style sheet of the page:
 
 {sample}CMN\_DOM\_Access\_01{sample}
 
