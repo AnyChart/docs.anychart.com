@@ -130,26 +130,17 @@ A node has three [states](../Common_Settings/Interactivity/States): **normal**, 
 
 #### Node Size
 
-A node is drawn as a circle whose size follows its weight, so the heaviest node is the largest one. To keep the weighted sizes inside a range, call `minNodeSize()` and `maxNodeSize()`:
+A node is drawn as a circle whose size follows its weight. Without further settings the sizes run from 6 to 20 pixels, and the {api:anychart.charts.ArcDiagram#minNodeSize}minNodeSize(){api} and {api:anychart.charts.ArcDiagram#maxNodeSize}maxNodeSize(){api} methods only cut off the sizes outside the bounds they set. To stretch the sizes over the bounds instead, so that the lightest node is drawn at the minimum and the heaviest at the maximum, call {api:anychart.charts.ArcDiagram#scaleNodeSizes}scaleNodeSizes(){api} with `true`:
 
 ```
 // keep the weighted sizes between the two bounds
 chart.minNodeSize(4);
 chart.maxNodeSize(24);
-```
-
-By default, the two bounds only limit the weighted sizes: a size that is already inside the range stays as it is. To spread the sizes over the whole range, call {api:anychart.charts.ArcDiagram#scaleNodeSizes}scaleNodeSizes(){api} with `true`. The lightest node is then drawn at the minimum size, the heaviest node at the maximum size, and the other nodes lie between them by weight:
-
-```
 // map the node weights into the range between the two bounds
 chart.scaleNodeSizes(true);
 ```
 
-A bound that is not set is 6 pixels for the minimum and 20 pixels for the maximum.
-
-When the row of nodes does not fit the node line, the nodes are drawn smaller to keep the gaps between them (see [Placement](#placement)).
-
-In the sample below, the sliders set the two bounds, and the checkbox switches between spreading the sizes over the range and only limiting them:
+In the sample below, the sliders set the two bounds, and the checkbox turns the stretching on and off:
 
 {sample}BCT\_Arc\_Diagram\_13{sample}
 
