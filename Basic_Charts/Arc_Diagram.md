@@ -157,8 +157,6 @@ In the sample below, the sliders set the two bounds, and the checkbox switches b
 
 Node [labels](../Common_Settings/Labels) show the node name. Set them with the {api:anychart.core.StateSettings#labels}labels(){api} method of the normal state; the hovered and selected states override the settings you give them and inherit the rest. Pointing at a link highlights the labels of both nodes it connects.
 
-A label acts as its node: pointing at the label or clicking it highlights or selects the node, and the label dims together with its node. To make the labels ignore the pointer, call {api:anychart.core.ui.LabelsFactory#disablePointerEvents}disablePointerEvents(){api} with `true`.
-
 To turn the labels, call {api:anychart.core.ui.LabelsFactory#rotation}rotation(){api} with an angle. Font settings apply per state:
 
 ```
@@ -284,8 +282,6 @@ chart.link().normal().labels().position("end");
 ```
 
 The hovered and selected states can set a position of their own. The `labelPosition` field of a data row places the label of its link and overrides the labels settings.
-
-A label acts as its link: pointing at the label or clicking it highlights or selects the link, and the label dims together with its link.
 
 In the sample below, each link carries its weight, and the controls move the labels along the links:
 
@@ -455,7 +451,7 @@ chart.listen("pointClick", function (e) {
 });
 ```
 
-A label dispatches the events of its node or link. A `pointClick` listener that returns `false` cancels the selection of the clicked node or link.
+A `pointClick` listener that returns `false` cancels the selection of the clicked node or link.
 
 After a click changes the selection, the chart dispatches `pointsSelect`. To read the selection, use {api:anychart.charts.ArcDiagram#getSelectedPoints}getSelectedPoints(){api}: it returns the selected links as points, and a selected node is represented by its links. The {api:anychart.core.Point#getIndex}getIndex(){api} method of a point returns the index of the link's data row:
 

@@ -179,8 +179,6 @@ Some parts of a chart stay SVG or are not drawn in boost mode:
 * Axes, titles, legends and other chart elements remain SVG.
 * The layer lies above the SVG series of the chart.
 
-Series drawn in boost mode are included when the chart is exported to SVG or an image.
-
 When the series of an ordinal X scale are drawn in boost mode, the scale has at most 10 automatic ticks by default. A {api:anychart.scales.OrdinalTicks#maxCount}maxCount(){api} other than `100`, `interval()` and `set()` on the ticks override this.
 
 This sample draws 40000 markers on a single Canvas layer - a marker series is one of the shapes the renderer draws faithfully. Set {api:anychart.charts.Cartesian#boostEnabled}boostEnabled(false){api} in the code to compare: the series falls back to SVG, and decimation - no longer pre-empted by boost - trims it to the default 1500 points:

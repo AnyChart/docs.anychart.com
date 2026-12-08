@@ -226,8 +226,6 @@ chart2.layout().subgraphsPlacement("grid");
 
 The placement works only with the **forced** layout and an iteration step above 0.
 
-A graph with thousands of mostly unconnected nodes is laid out without freezing the page.
-
 In the sample below, the subgraphs of the first chart are placed in a row, and for the second chart they are placed in a grid:
 
 {sample}BCT\_Network\_Graph\_20{sample}
@@ -855,8 +853,6 @@ It is possible to prevent or modify the behavior of the chart and its parts as w
 #### Chart Behavior
 
 By default, users have an opportunity to drag and drop the chart and zoom it in and out with the mouse wheel.
-
-The mouse wheel zooms around the pointer: the point under the pointer stays in place wherever the chart stands on the page.
 
 To modify the behavior of the chart, use the {api:anychart.charts.Graph#interactivity}interactivity(){api} method.
 

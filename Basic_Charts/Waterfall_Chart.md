@@ -336,26 +336,6 @@ In the sample below, there is no connector between the last two columns, **2023*
 
 {sample}BCT\_Waterfall\_Chart\_09{sample}
 
-### Arrows
-
-An arrow connects two columns and shows the difference between their values. To add an arrow, call the {api:anychart.charts.Waterfall#addArrow}addArrow(){api} method and set the categories of the two columns in the `from` and `to` fields:
-
-```
-chart.addArrow({from: "Start", to: "Mar"});
-```
-
-By default, the label of an arrow shows the difference between the values of the two columns. To change the text, set `format` in the `label` field: the `{%value}` token returns the difference, and the `{%percent}` token returns it as a share of the value of the `from` column:
-
-```
-chart.addArrow({from: "Mar", to: "End", label: {format: "{%percent}"}});
-```
-
-By default, the line and the label of an arrow are kept inside the plot: an arrow that would lie beyond the plot edge is moved toward the columns. The scale is not widened to make room for arrows. To let arrows keep their own position, pass `false` to the {api:anychart.charts.Waterfall#arrowsInsidePlot}arrowsInsidePlot(){api} method; the part of an arrow beyond the plot edge is then cut off.
-
-In the sample below, two arrows are added to the chart:
-
-{sample}BCT\_Waterfall\_Chart\_12{sample}
-
 ### Point Size
 
 This chart type allows you to set the size of its points. Read more in the [Point Size](../Common_Settings/Point_Size) article.

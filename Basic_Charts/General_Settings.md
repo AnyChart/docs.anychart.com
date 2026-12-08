@@ -23,8 +23,6 @@ AnyChart allows you to specify some visual settings of your chart: for example, 
 
 You can find more information in the [Appearance Settings](../Appearance_Settings) and [States](../Common_Settings/Interactivity/States) aticles as well as articles about particular chart types.
 
-If you pass a function to {api:anychart.core.StateSettings#hatchFill}hatchFill(){api}, the hatch fill the chart assigns to the point from the palette is available inside the function as `this.sourceHatchFill`.
-
 In the sample below, there is an Area and two Line series with appearance settings (fill, hatch fill, stroke) configured in all states :
 
 ```
@@ -293,7 +291,3 @@ There are two ways how AnyChart can distribute series on the axis with the ordin
 ## Custom Drawing
 
 It is possible to override the rendering function for most types of series. This remarkable feature allows you to create your own unique types of series and charts. For more information, see this article: [Custom Drawing](Custom_Drawing).
-
-## Removing a Chart
-
-To remove a chart from the page and free the resources it holds, call the `dispose()` method of the {api:anychart.core.Chart}chart{api}. It is safe to call on a chart that has not been drawn.

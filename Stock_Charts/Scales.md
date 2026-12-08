@@ -124,8 +124,6 @@ AnyStock Supports two types of X Time Scale: {api:anychart.scales.StockOrdinalDa
 
 The difference between these two types is the following: `'ordinal'` (default) time scale is created for the data sets with regular intervals, say daily, monthly, or yearly sets. This scale type ignores the distance between dates - points are evenly distributed and go one after another as they go in the table. The scale of `'scatter'` type takes into account the distance between dates.
 
-A scatter scale draws dense data, such as points less than a second apart over several days, without freezing the page.
-
 In the following sample we will display the following data set:
 
 ```
@@ -153,8 +151,6 @@ And display it on two charts with different time scales:
 If you need to add empty space in the beggining or at the end of time scale in stock charts you need to use the {api:anychart.scales.StockScatterDateTime#minimumGap}minimumGap(){api} and {api:anychart.scales.StockScatterDateTime#maximumGap}maximumGap{api} methods.
 
 These methods does not (unlike gap methods for other scales) accept ratio values, you need to use objects of {api:anychart.scales.StockScatterDateTime.GapConfig}anychart.scales.StockScatterDateTime.GapConfig{api} type. 
-
-The gaps stay in place when you add more data to the table.
 
 You need to specify how many intervals and of what type should be added. See a sample below.
 
