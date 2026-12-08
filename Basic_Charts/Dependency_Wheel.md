@@ -339,16 +339,14 @@ In the sample below, every link points to its target node:
 
 #### Self-Links
 
-A row whose `from` equals its `to` describes a link from a node to itself. Such rows are not drawn by default. To draw them as loops on the arc of their node, use the {api:anychart.charts.DependencyWheel#selfLinks}selfLinks(){api} method:
+A row whose `from` equals its `to` is a link from a node to itself. Such rows are drawn only with {api:anychart.charts.DependencyWheel#selfLinks}selfLinks(){api} set to `true`, as a loop on the arc of the node:
 
 ```
-// draw the row from Tokyo to Tokyo as a loop
+// draw the rows from a team to itself as loops
 chart.selfLinks(true);
 ```
 
-The weight of a loop counts once in the arc of its node. A loop takes its width from `fromWeight` or `weight`, and the `toWeight` field does not apply to it. Selection, hovering, tooltips and labels treat a loop like any other link.
-
-In the sample below, the loop of `Tokyo` bends inside the ring:
+In the sample below, the tickets a team handles itself are the loops:
 
 {sample}BCT\_Dependency\_Wheel\_19{sample}
 

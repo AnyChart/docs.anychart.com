@@ -19,24 +19,22 @@
 <div id="container"></div>
 <script>
 anychart.onDocumentReady(function () {
-  // create data: weekly flights between the cities
+  // create data: tickets passed between the teams in a week; a team's own tickets are the rows from a team to itself
   var data = [
-    {from: "Paris", to: "Tokyo", weight: 18},
-    {from: "Paris", to: "NYC", weight: 14},
-    {from: "Paris", to: "Dubai", weight: 8},
-    {from: "Tokyo", to: "NYC", weight: 10},
-    {from: "Tokyo", to: "Dubai", weight: 5},
-    {from: "Tokyo", to: "Tokyo", weight: 7},
-    {from: "NYC", to: "Cairo", weight: 6},
-    {from: "Dubai", to: "Cairo", weight: 4}
+    {from: "Support", to: "Support", weight: 30},
+    {from: "Support", to: "Dev", weight: 12},
+    {from: "Support", to: "QA", weight: 4},
+    {from: "Dev", to: "Dev", weight: 20},
+    {from: "Dev", to: "QA", weight: 15},
+    {from: "QA", to: "Dev", weight: 9},
+    {from: "QA", to: "QA", weight: 6}
   ];
-
   // create a chart and set the data
   var chart = anychart.dependencyWheel(data);
   // set the chart title
   chart.title("Dependency Wheel: Self-Links");
 
-  // draw the row from Tokyo to Tokyo as a loop
+  // draw the rows from a team to itself as loops
   chart.selfLinks(true);
 
   // set the container id
