@@ -96,7 +96,7 @@ Pass the data to the {api:anychart#dependencyWheel}anychart.dependencyWheel(){ap
 * `to` — the name of the target node
 * `weight` — the weight of the link, which sets its thickness; a negative weight is drawn only as described in [Negative Weights](#negative_weights)
 
-A row is skipped without an error when `from` or `to` is empty or when its weight is zero or not a number. A row whose `from` equals its `to` is drawn only as a [self-link](#self-links).
+A row is skipped when `from` or `to` is empty or when its weight is zero or not a number. A row whose `from` equals its `to` is drawn only as a [self-link](#self-links).
 
 The same node name can appear in the `from` field of one row and in the `to` field of another. It is still one node, and it works as both a source and a target. Its arc shows the total of its incoming and outgoing flows. In the sample below, `Tokyo` works this way: its arc covers the flights arriving from `Paris` together with those departing to `NYC` and `Dubai`.
 
@@ -159,14 +159,14 @@ chart.nodeWidth(30);
 
 #### Node Sizes
 
-By default, the arc of a node is as long as the sum of the weights of its links. To give a node an arc size of its own, use the {api:anychart.charts.DependencyWheel#nodes}nodes(){api} method. It takes an object of node names and sizes, in the units of the data weights:
+To give a node an arc size of its own, use the {api:anychart.charts.DependencyWheel#nodes}nodes(){api} method: it takes an object of node names and sizes, in the units of the data weights. By default, the arc of a node is as long as the sum of the weights of its links:
 
 ```
 // set the arc sizes of two nodes: Paris gets less than its links, Cairo gets more
 chart.nodes({Paris: {size: 20}, Cairo: {size: 20}});
 ```
 
-When the size is larger than the links of the node, the end of the arc stays empty. When it is smaller, the links are narrowed to fit the arc. A node without an entry is sized by its links, and {api:anychart.charts.DependencyWheel#sortOrder}sortOrder(){api} still ranks the nodes by the weights of their links.
+When the size is larger than the links of the node, the end of the arc is left empty. When it is smaller, the links are narrowed to fit the arc. A node without an entry is sized by its links. {api:anychart.charts.DependencyWheel#sortOrder}sortOrder(){api} ranks the nodes by the weights of their links regardless of the sizes.
 
 In the sample below, the arc of `Paris` is shorter than its links and the arc of `Cairo` is longer:
 
@@ -285,7 +285,7 @@ chart.link().selected().fill(function () {
 });
 ```
 
-By default, a link has no stroke. To outline the links, use the {api:anychart.core.StateSettings#stroke}stroke(){api} method. A stroke of the normal state also applies to the hovered and selected states unless they set their own:
+To outline the links, use the {api:anychart.core.StateSettings#stroke}stroke(){api} method; by default, a link has no stroke. A stroke of the normal state applies to the hovered and selected states too, unless they set their own:
 
 ```
 // outline the links: the hovered and selected states keep this stroke
@@ -313,7 +313,7 @@ The {api:anychart.charts.DependencyWheel#colorMode}colorMode(){api} method sets 
 
 The mode sets only the base color of the links. The nodes keep their palette colors in every mode (see [Node Colors](#node_colors)).
 
-By default, the color of a node is the fill the node is painted with, so a node colored with `node().fill()` passes that color to its links. To color the links by the palette colors of the nodes instead, call the {api:anychart.charts.DependencyWheel#linkColorFromNode}linkColorFromNode(){api} method with `false`.
+The color of a node is the fill it is painted with, so a node colored with `node().fill()` passes that color to its links. To color the links by the palette colors of the nodes instead, call the {api:anychart.charts.DependencyWheel#linkColorFromNode}linkColorFromNode(){api} method with `false`.
 
 The mode works on a chart that is already drawn, so a control can switch it without rebuilding the chart. Use the buttons in the sample below to compare all four results:
 
@@ -355,7 +355,7 @@ In the sample below, the radios move the labels along their links:
 
 #### Link Arrows
 
-To end each link with an arrowhead at its target node, use the {api:anychart.core.dependencyWheel.elements.Link#arrow}arrow(){api} method. Arrowheads are off by default. By default, the height of an arrowhead follows the width of the link end, and the `size` field of an object, such as `{size: 12}`, sets the height in pixels. The hovered and selected states can set arrowheads of their own:
+To end each link with an arrowhead at its target node, use the {api:anychart.core.dependencyWheel.elements.Link#arrow}arrow(){api} method; by default, arrowheads are off. The height of an arrowhead follows the width of the link end; the `size` field of an object, such as `{size: 12}`, sets it in pixels. The hovered and selected states can set arrowheads of their own:
 
 ```
 // end each link with an arrowhead at its target node
@@ -383,13 +383,13 @@ In the sample below, the loop of `Tokyo` bends inside the ring:
 
 #### Negative Weights
 
-By default, a row with a negative weight is not drawn, and the console warns how many rows were dropped. To draw such rows, use the {api:anychart.charts.DependencyWheel#negativeMode}negativeMode(){api} method:
+To draw the rows with a negative weight, use the {api:anychart.charts.DependencyWheel#negativeMode}negativeMode(){api} method:
 
-* `"ignore"` (default) — the row is not drawn
+* `"ignore"` (default) — the row is not drawn, and the console warns how many rows were dropped
 * `"hatch"` — the link keeps its usual color and gets a hatch pattern
 * `"fill"` — the link is drawn with a separate negative fill
 
-In the `"hatch"` and `"fill"` modes, the width of a link is the absolute value of its weight, and its direction stays from `from` to `to`. To set the fill, stroke and hatch pattern of these links, use the {api:anychart.core.dependencyWheel.elements.Link#negative}negative(){api} method of the links:
+In the `"hatch"` and `"fill"` modes, the width of a link is the absolute value of its weight, and its direction is from `from` to `to`. To set the fill, stroke and hatch pattern of these links, use the {api:anychart.core.dependencyWheel.elements.Link#negative}negative(){api} method of the links:
 
 ```
 // draw the links with a negative weight with a hatch pattern
