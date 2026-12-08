@@ -73,15 +73,7 @@ To stop an edit from starting, return `false` from a `celleditstart` listener, o
 
 ## Syncing Changes
 
-To check each change on your side, for example while you save it to a server, pass a function to {api:anychart.charts.DataSheet#syncHandler}syncHandler(){api}. By default, no handler is set.
-
-The grid calls the function after every cell edit, sort and filter it has already applied:
-
-* The change object has a `kind` field: `'edit'`, `'sort'` or `'filter'`
-* An edit change holds `field`, `oldValue` and `newValue`, along with the row and column indexes
-* A sort or filter set before the first draw does not call the function
-
-Return a promise. When it rejects, or when the function throws, the grid puts the previous value, sort or filter back and redraws. A rolled-back edit also leaves the undo history:
+The {api:anychart.charts.DataSheet#syncHandler}syncHandler(){api} method sets a function that accepts or rejects each change the grid has applied: a cell edit, a sort or a filter. The function receives the change object, where `kind` is `'edit'`, `'sort'` or `'filter'` and an edit carries `field`, `oldValue` and `newValue`, and returns a promise. When the promise rejects or the function throws, the grid restores the previous value, sort or filter and dispatches the `syncerror` event with the change, the `error` and the `rolledBack` flag:
 
 ```
 chart.syncHandler(function (change) {
@@ -89,14 +81,6 @@ chart.syncHandler(function (change) {
     return Promise.reject('a price above 5000 is refused');
   }
   return Promise.resolve();
-});
-```
-
-Each rejection fires the `syncerror` event with the fields of the change, `error` (the rejection reason) and `rolledBack`. The `rolledBack` field is `false` when a newer change of the same cell, sort or filter has replaced the rejected one: the grid then leaves the newer change in place.
-
-```
-chart.listen('syncerror', function (e) {
-  document.getElementById('hint').innerHTML = 'rejected: ' + e.error;
 });
 ```
 
