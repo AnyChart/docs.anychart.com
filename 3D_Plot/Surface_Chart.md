@@ -147,13 +147,7 @@ chart.xAxis().labels(false);
 chart.yAxis().labels(false);
 ```
 
-To draw the Y-axis on the far edge of the floor, call the {api:anychart.core.axes.Surface#plane}plane(){api} method of the Y-axis with the `'far'` value; by default, the axis is drawn on the edge closest to the viewer:
-
-```
-chart.yAxis().plane('far');
-```
-
-The axis title is drawn at the bottom of the chart in both cases. Only the Y-axis has this setting.
+To move the Y-axis to the far edge of the floor, so that it does not stand in front of the surface, call the {api:anychart.core.axes.Surface#plane}plane(){api} method of the Y-axis with `'far'`.
 
 ### Grids
 
@@ -204,29 +198,4 @@ colorRange.orientation('right');
 
 ### Markers and Droplines
 
-To show individual points over the surface, enable markers with the {api:anychart.charts.Surface#markers}markers(){api} method and pass the points to the {api:anychart.core.surface.markers.Controller#data}data(){api} method of the markers. A point is an array `[x, y, z]` or an object `{x, y, z}`; an object can also set the `size`, `fill`, `stroke`, and `type` of its own marker:
-
-```
-var markers = chart.markers();
-markers.enabled(true);
-markers.data([
-    [-3, 0, 20],
-    [0, -2, 25],
-    {x: 3, y: 1, z: 20, size: 8, fill: '#dd2c00'}
-]);
-```
-
-Droplines connect each marker to the planes of the chart. To show them, use the {api:anychart.core.surface.markers.droplines.Controller#enabled}enabled(){api} method of {api:anychart.core.surface.markers.Controller#droplines}droplines(){api}. By default, a dropline runs to the floor only. To choose the planes, pass one plane name or an array of names to the {api:anychart.core.surface.markers.droplines.Controller#planes}planes(){api} method:
-
-* `'z'` is the floor of the chart.
-* `'x'` is the wall at the minimum of the X scale.
-* `'y'` is the wall at the minimum of the Y scale.
-
-```
-markers.droplines().enabled(true);
-markers.droplines().planes(['z', 'x', 'y']);
-```
-
-In the sample below, droplines run from each marker to the floor and to both walls:
-
-{sample}Surface\_Chart\_09{sample}
+To show individual points over the surface, enable the {api:anychart.charts.Surface#markers}markers(){api} of the chart and pass the points, each as `[x, y, z]`, to their {api:anychart.core.surface.markers.Controller#data}data(){api} method. The {api:anychart.core.surface.markers.Controller#droplines}droplines(){api} of the markers draw a line from each point down to the floor; their {api:anychart.core.surface.markers.droplines.Controller#planes}planes(){api} method adds lines to the walls.
