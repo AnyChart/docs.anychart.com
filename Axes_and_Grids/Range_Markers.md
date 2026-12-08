@@ -55,8 +55,6 @@ marker.scale(chart.xScale());
 marker.fill("#d7fcda");
 ```
 
-On a category scale, a marker set with {api:anychart.core.axisMarkers.Range#from}from(){api} and {api:anychart.core.axisMarkers.Range#to}to(){api} covers both end categories in full, along with every category between them. This holds on every cartesian chart, bar and 3D column charts included.
-
 In the next sample we will highlight summer months.
 
 {sample}AGST\_Range\_Marker\_05{sample}
