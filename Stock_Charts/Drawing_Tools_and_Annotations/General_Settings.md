@@ -143,7 +143,7 @@ chart.listen("annotationMouseOver", function (e) {
 });
 ```
 
-To show a tooltip while the pointer is over an annotation, enable it with the {api:anychart.core.annotations.Base#tooltip}tooltip(){api} method; by default, it is disabled. The tooltip shows the annotation type and the anchors of the annotation. To change the text, use the {api:anychart.core.ui.Tooltip#format}format(){api} method: the format function reads the annotation type, the anchors, such as `xAnchor` and `valueAnchor`, and the annotation itself:
+To show a tooltip while the pointer is over an annotation, enable it with the {api:anychart.core.annotations.Base#tooltip}tooltip(){api} method; by default, it is disabled. The tooltip shows the annotation type and the anchors of the annotation. To change the text, use the {api:anychart.core.ui.Tooltip#format}format(){api} method:
 
 ```
 ellipse.tooltip().enabled(true);
@@ -192,8 +192,6 @@ infiniteLine.allowEdit(true);
 ## Binding to Axes
 
 If there is an extra axis on your plot, you can bind an annotation to that axis using the {api:anychart.core.annotations.Base#yScale}yScale(){api} or {api:anychart.core.annotations.Base#xScale}xScale(){api} method. By default, all annotations are bound to the main axes.
-
-On a chart with a vertical category axis, such as a bar chart, the x anchors of an annotation are laid out along the vertical axis and its value anchors along the horizontal one. To lay out the x anchors along the horizontal axis on such a chart, call the {api:anychart.core.annotations.Base#followChartOrientation}followChartOrientation(){api} method with `false`. The layout of the Vertical Range and Horizontal Range annotations does not depend on this setting.
 
 In the sample below, there is an Infinite Line annotation, bound to the main Y-scale, and an Ellipse annotation, bound to the additional Y-scale:
 
