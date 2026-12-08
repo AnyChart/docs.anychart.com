@@ -144,7 +144,7 @@ Combine them with the following methods:
 
 Also, you can use some other methods from {api:anychart.core.StateSettings}anychart.core.StateSettings{api}.
 
-Cells are outlined with a white stroke, one pixel thick in the normal state. On small cells, this default stroke gets thinner with the cell, and when a side of a cell is shorter than two pixels, it is not drawn. A stroke you set yourself is drawn as set, whatever the size of the cells.
+The default white stroke of the cells gets thinner on small cells and is not drawn when a cell side is shorter than two pixels; a stroke you set yourself is drawn as set.
 
 In the sample below, there is a Heat Map chart with appearance settings configured:
 
