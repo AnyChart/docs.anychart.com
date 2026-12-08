@@ -144,7 +144,7 @@ Combine them with the following methods:
 
 Also, you can use some other methods from {api:anychart.core.StateSettings}anychart.core.StateSettings{api}.
 
-By default, cells are outlined with a white stroke, one pixel thick in the normal state. On small cells, the default stroke gets thinner with the cell, and when a side of a cell is shorter than two pixels, it is not drawn. A stroke you set yourself is drawn as set, whatever the size of the cells.
+Cells are outlined with a white stroke, one pixel thick in the normal state. On small cells, this default stroke gets thinner with the cell, and when a side of a cell is shorter than two pixels, it is not drawn. A stroke you set yourself is drawn as set, whatever the size of the cells.
 
 In the sample below, there is a Heat Map chart with appearance settings configured:
 
@@ -238,11 +238,11 @@ chart.colorScale(customColorScale);
 
 #### Automatic Ranges
 
-If you do not set ranges, the ordinal color scale calculates them automatically. By default, automatic ranges are intervals of equal width that start at the minimum heat and cover the maximum, and their limits are whole numbers.
+If you do not set ranges, the ordinal color scale calculates them automatically: intervals of equal width that start at the minimum heat and cover the maximum, with whole numbers as limits.
 
 To make each automatic range hold about the same number of different values, call {api:anychart.scales.OrdinalColor#autoRangesMode}autoRangesMode(){api} with the `"quantile"` parameter.
 
-To keep the limits of automatic ranges fractional, call {api:anychart.scales.OrdinalColor#autoRangesRounding}autoRangesRounding(){api} with `false`. This way, heat values that all lie between 0 and 1 get different colors rather than one.
+To allow fractional limits, call {api:anychart.scales.OrdinalColor#autoRangesRounding}autoRangesRounding(){api} with `false`: heat values that all lie between 0 and 1 then get different colors.
 
 These settings do not affect ranges set by {api:anychart.scales.OrdinalColor#ranges}ranges(){api}.
 
