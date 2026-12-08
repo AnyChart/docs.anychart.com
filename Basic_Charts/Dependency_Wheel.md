@@ -155,7 +155,7 @@ chart.nodeWidth(30);
 
 #### Node Sizes
 
-The arc of a node is as long as the sum of the weights of its links. To set the size of a node yourself, pass an object of node names and sizes, in the units of the weights, to the {api:anychart.charts.DependencyWheel#nodes}nodes(){api} method; an arc larger than its links is left partly empty, a smaller one narrows the links to fit:
+The arc of a node is as long as the sum of the weights of its links: with weights 18, 14 and 8, the arc of the node is 40. To set this number yourself, pass an object of node names and sizes to the {api:anychart.charts.DependencyWheel#nodes}nodes(){api} method; a size larger than the sum of the links leaves part of the arc empty, a smaller one narrows the links to fit:
 
 ```
 // set the arc sizes of two nodes: Paris gets less than its links, Cairo gets more
