@@ -293,14 +293,7 @@ In the gradient mode the nodes take a gradient fill too. The mode can be changed
 chart.colorMode("gradient");
 ```
 
-A link takes the fill its node is painted with, including a color set with `node().fill()`:
-
-```
-// paint one node: its links take this color too
-chart.node("Sales").normal().fill("#e8684a");
-```
-
-To color the links by the palette colors of the nodes instead, call {api:anychart.charts.ArcDiagram#linkColorFromNode}linkColorFromNode(){api} with `false`.
+A link takes the fill of its node, including a fill set with `node().fill()`; to color the links by the palette colors of the nodes regardless, call {api:anychart.charts.ArcDiagram#linkColorFromNode}linkColorFromNode(){api} with `false`.
 
 To style the states of the links, use the {api:anychart.core.StateSettings#fill}fill(){api} method. A function receives `sourceColor`, the base color of the link:
 
@@ -314,7 +307,7 @@ chart.link().selected().fill(function () {
 });
 ```
 
-In the sample below, the Sales node is painted, the controls switch the color mode and the source of the link colors; hover over a link or click it to see its state color:
+In the sample below, the controls switch the color mode; hover over a link or click it to see its state color:
 
 {sample}BCT\_Arc\_Diagram\_07{sample}
 
