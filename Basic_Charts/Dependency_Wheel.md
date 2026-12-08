@@ -188,7 +188,7 @@ In the sample below, the label of each city shows its flights:
 
 #### Label Position
 
-A node label has three positions, set with `labels().position()`: `"circular"`, the default, bends the label along the ring; `"tangential"` draws it as a straight line of text beside the ring; `"radial"` runs it outward from the center, along the ray of its node. The ray sets the direction of a radial label, so the `rotation()` setting of the labels does not apply to it. The ring leaves room for the radial labels on each side, and a label that does not fit is hidden unless {api:anychart.charts.DependencyWheel#dropOverlappedLabels}dropOverlappedLabels(){api} is `false`, so keep the text of radial labels short:
+A node label can be placed in three ways with `labels().position()`: `"circular"` (default) bends it along the ring, `"tangential"` draws it as straight text beside the ring, `"radial"` runs it outward from the center. Radial labels take room from the ring, so keep their text short; a label that does not fit is hidden:
 
 ```
 // run the node labels outward from the center and name the airports by their codes
@@ -196,22 +196,7 @@ chart.node().normal().labels().position("radial");
 chart.node().normal().labels().format(airportCode);
 ```
 
-The position works on a chart that is already drawn, so a control can switch it, and the text can follow the position:
-
-```
-// place the node labels and fit the text to the position: the city along the ring or beside it, the airport code outward from the center
-function changeLabelPosition(value) {
-  var labels = chart.node().normal().labels();
-  if (value == "radial") {
-    labels.format(airportCode);
-  } else {
-    labels.format("{%name}");
-  }
-  labels.position(value);
-}
-```
-
-In the sample below, the radios switch the position of the labels: the city along the ring or beside it, the airport code outward from the center:
+In the sample below, the radios switch the position of the labels; the radial position shows the airport codes:
 
 {sample}BCT\_Dependency\_Wheel\_12{sample}
 
