@@ -474,7 +474,7 @@ In the sample below, the radios switch the order of the link ends:
 
 ### Events
 
-Nodes and links dispatch the point [events](../Common_Settings/Event_Listeners), from `pointClick` to `pointMouseMove`; handle them with the {api:anychart.charts.DependencyWheel#listen}listen(){api} method. The `elementType` field of an event is `"node"` or `"link"`; a node event carries `nodeId`, a link event carries `from`, `to` and `weight`. After a click changes the selection, the chart dispatches `pointsSelect`, and {api:anychart.charts.DependencyWheel#getSelectedPoints}getSelectedPoints(){api} returns the selected links as points:
+Nodes and links dispatch the point [events](../Common_Settings/Event_Listeners), such as `pointClick` and `pointMouseOver`; the `elementType` field of an event is `"node"` or `"link"`, a node event carries `nodeId`, a link event `from`, `to` and `weight`. A click that changes the selection also dispatches `pointsSelect`, and {api:anychart.charts.DependencyWheel#getSelectedPoints}getSelectedPoints(){api} returns the selected links:
 
 ```
 // show the number of selected links in the title
