@@ -281,7 +281,7 @@ series.selected().risingStroke("#0066cc", 4);
 
 #### Palette Colors
 
-By default, the columns use the fills of the theme, and the palette of the chart is ignored. To take the fills from the palette, call the {api:anychart.charts.Waterfall#usePaletteColors}usePaletteColors(){api} method with `true`:
+To take the fills of the columns from the palette of the chart, call the {api:anychart.charts.Waterfall#usePaletteColors}usePaletteColors(){api} method with `true`; by default, the columns use the fills of the theme:
 
 ```
 // take the fills of the columns from the palette
@@ -290,7 +290,7 @@ chart.usePaletteColors(true);
 
 Rising, falling, and total columns get the first, second, and third colors of the palette. To set these colors, use the {api:anychart.charts.Waterfall#palette}palette(){api} method; without it, the palette of the theme is used.
 
-Only the fills change: the strokes of columns and connectors keep their colors. A fill set on the series overrides the palette color.
+The setting changes the fills only, not the strokes of columns and connectors. A fill set on the series overrides the palette color.
 
 In the sample below, the columns take their fills from the palette of the theme:
 
@@ -323,7 +323,7 @@ var data = [
 ];
 ```
 
-A total column added with the {api:anychart.charts.Waterfall#addTotal}addTotal(){api} method can also be drawn without the connector that leads to it. To do so, set the `drawConnector` field of its settings to `false`; the connector that starts at the total is still drawn:
+A total column added with the {api:anychart.charts.Waterfall#addTotal}addTotal(){api} method can be drawn without the connector that leads to it: set the `drawConnector` field of its settings to `false`. The connector that starts at the total is drawn as usual:
 
 ```
 // add a total without the connector that leads to it

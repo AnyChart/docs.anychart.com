@@ -260,15 +260,15 @@ In the sample below, the radios switch the thickness between a number, the weigh
 
 #### Link Labels
 
-By default, link [labels](../Common_Settings/Labels) are hidden, and the link under the pointer shows its weight in a label. To hide that label too, call `link().hovered().labels().enabled(false)`.
-
-To show the labels of every link, enable the labels of the normal state and set their format:
+To show the [labels](../Common_Settings/Labels) of every link, enable the labels of the normal state and set their format:
 
 ```
 // show the weight of each link
 chart.link().normal().labels().enabled(true);
 chart.link().normal().labels().format("{%value}");
 ```
+
+By default, only the link under the pointer shows its weight in a label; to hide that label too, call `link().hovered().labels().enabled(false)`.
 
 To place the labels along their links, pass one of these values to the {api:anychart.core.ui.LabelsFactory#position}position(){api} method of the labels:
 
@@ -302,7 +302,7 @@ In the gradient mode the nodes take a gradient fill too. The mode can be changed
 chart.colorMode("gradient");
 ```
 
-By default, a link takes the fill its node is painted with, including a color set with `node().fill()`:
+A link takes the fill its node is painted with, including a color set with `node().fill()`:
 
 ```
 // paint one node: its links take this color too
@@ -381,7 +381,7 @@ Both methods work on a chart that is already drawn. In the sample below, the con
 
 The {api:anychart.charts.ArcDiagram#nodesSpan}nodesSpan(){api} method sets how much of the node line the row of nodes takes: a number is a length in pixels, a string such as `"60%"` is a share of the line (`"85%"` by default). The rest of the line widens the gaps between the nodes.
 
-The {api:anychart.charts.ArcDiagram#nodeSpacing}nodeSpacing(){api} method sets the gap between neighboring nodes: a number or a string such as `"40px"` is a length in pixels, a string such as `"10%"` is a share of the node line (30 pixels by default). When the nodes and the gaps do not fit into the span, every gap stays at the node spacing and the nodes are drawn smaller. A row too dense for that is drawn with narrower gaps and stays inside the chart.
+The {api:anychart.charts.ArcDiagram#nodeSpacing}nodeSpacing(){api} method sets the gap between neighboring nodes: a number or a string such as `"40px"` is a length in pixels, a string such as `"10%"` is a share of the node line (30 pixels by default). When the nodes and the gaps do not fit into the span, the gaps keep the node spacing and the nodes are drawn smaller; a row too dense even for that is drawn with narrower gaps inside the chart.
 
 To shrink the gaps together with the nodes instead, call {api:anychart.charts.ArcDiagram#keepNodeSpacing}keepNodeSpacing(){api} with `false`.
 

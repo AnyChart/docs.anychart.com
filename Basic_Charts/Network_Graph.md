@@ -215,9 +215,7 @@ graph2.layout().iterationCount(0);
 
 #### Subgraphs Placement
 
-By default, the disconnected parts of a graph (subgraphs) are placed side by side in one row.
-
-To place them in a grid, combine the {api:anychart.charts.Graph#layout}layout(){api} method with {api:anychart.core.graph.elements.Layout#subgraphsPlacement}subgraphsPlacement(){api} and pass `"grid"` as a parameter. The rows of the grid follow the aspect ratio of the chart area:
+To place the disconnected parts of a graph (subgraphs) in a grid instead of one row, combine the {api:anychart.charts.Graph#layout}layout(){api} method with {api:anychart.core.graph.elements.Layout#subgraphsPlacement}subgraphsPlacement(){api} and pass `"grid"` as a parameter. The rows of the grid follow the aspect ratio of the chart area:
 
 ```
 // place disconnected subgraphs in a grid
@@ -744,8 +742,6 @@ chart.tooltip().format(function() {
 ```
 
 #### Label Background
-
-By default, labels of nodes and edges have no background.
 
 To add a [background](../Appearance_Settings/Background) to labels, use the {api:anychart.core.ui.LabelsFactory#background}background(){api} method of the labels of nodes or edges:
 
