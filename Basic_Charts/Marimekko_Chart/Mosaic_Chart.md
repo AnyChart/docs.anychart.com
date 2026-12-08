@@ -60,7 +60,7 @@ Configuring the appearance of the Mosaic chart is similar to configuring the bas
 
 Padding between points  is a special setting in Mekko charts, it is controlled with {api:anychart.charts.Mekko#pointsPadding}pointsPadding(){api} method and sets the distance between elements (tiles), it serves only aesthetic purpose and it is set to different default values in [Mekko](Mekko_Chart) and [Bar Mekko](Bar_Mekko_Chart) constructors.
 
-The padding shrinks each point toward its middle and leaves a gap between neighboring points. Points shrink the same way when the chart is vertical or the value scale is inverted.
+The padding shrinks each point toward its middle and leaves a gap between neighboring points.
 
 ### Vertical Mosaic
 
