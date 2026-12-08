@@ -13,13 +13,13 @@ The element is the root SVG group (`g`) of the component, and you can style or q
 
 ```
 var seriesElement = series1.getDomElement();
-seriesElement.style.filter = "drop-shadow(4px 4px 3px rgba(0, 0, 0, 0.5))";
+seriesElement.style.animation = "pulse 1.5s ease-in-out infinite";
 ```
 
 The method returns `null` until the chart is drawn on the page and after the chart is disposed.
 A redraw keeps the element and the styles set on it.
 
-In the sample below, the DOM element of the first series is given a shadow:
+In the sample below, the DOM element of the first series is given a CSS animation defined in the style sheet of the page, and the series pulses:
 
 {sample}CMN\_DOM\_Access\_01{sample}
 
