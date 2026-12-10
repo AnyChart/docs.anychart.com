@@ -91,7 +91,7 @@ saveAsJpg({"width": 360,
            "filename": "My Chart JPG"});
 ```
 
-A JPEG has no transparency, so a chart with a transparent background is saved by {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} on a black background. To save it on a white background, pass `true` as the `forceTransparentWhite` argument.
+A JPEG has no transparency, so the transparent and semi-transparent areas of a chart are saved by {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} on a white background. The `forceTransparentWhite` flag is kept for compatibility and does not change the result.
 
 To launch the export you need to use these methods as shown:
 
