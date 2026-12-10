@@ -38,7 +38,7 @@ This is how it looks like:
 
 {sample}STOCK\_Drawing\_Marker\_01{sample}
 
-##Type and Size
+## Type and Size
 
 There are two settings available only for the Marker annotation: type and size. In addition, you can configure the offset.
 

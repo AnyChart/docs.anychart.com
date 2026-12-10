@@ -628,7 +628,7 @@ Here is a sample with additional information in the chart tooltip. Full informat
 
 {sample}CS\_format\_08{sample}
 
-####Series Meta
+#### Series Meta
 
 You can add extra parameters not only to the data points but to series too. Let's add an extra parameter as to the series of OHLC chart and show it with format.
 
@@ -668,7 +668,7 @@ labels_2.format(function() {
 
 {sample}CS\_format\_09{sample}
 
-####getStat
+#### getStat
 
 This method is to be used when you want to obtain various statistical information from a chart. Read more about this in [Statistics](Statistics) article.
 

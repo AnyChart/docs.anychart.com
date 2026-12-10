@@ -27,7 +27,7 @@ Learn more: [Modules](../Quick_Start/Modules).
 Depending on data model and the visualization purpose the gauge may contain single series or multi series.
 Let's build a gauge that should look like a speedometer. Step by step, we will make our gauge to look more realistic.
 
-###Setting the data
+### Setting the data
 
 Let's start with a simple speedometer gauge. First of all, we need to set the data - the speed represented. Let it be 50mph:
 
@@ -53,7 +53,7 @@ That's how it looks like in a sample:
 
 {sample}GAUGE\_Circular\_01{sample}
 
-##StartAngle and SweepAngle
+## StartAngle and SweepAngle
 
 There are two ways of how we can set the starting angles for our axes: tuning the axes only or the whole gauge. 
 
@@ -89,11 +89,11 @@ gauge.sweepAngle(-300);
 
 Now let's adjust our axis.
 
-##Scales 
+## Scales 
 
 In general, gauge scale settings is the same as the standard scale. You can find more information about scales in the [Scales tutorial](../Axes_and_Grids/Scales).
 
-###Axis
+### Axis
 
 Axis in gauges are not the same as in the other basic chart types. There's no X- and Y-axis, the only axis that a gauge displays and uses is a circular axis that is situated along the frame. Generally, axis in Gauges behaves like a series in other chart types. The Gauge can be multi-axes.
 
@@ -106,7 +106,7 @@ var axis = gauge.axis()
     .width(1);
 ```
 
-###Minimum and Maximum
+### Minimum and Maximum
 
 Let's limit the axis with the values we want to be displayed. To set the limits, we used the {api:anychart.scales.ScatterBase#minimum}minimum(){api} and the {api:anychart.scales.ScatterBase#maximum}maximum(){api} methods. Let it be from 0 to 120 mph:
 
@@ -121,7 +121,7 @@ So our gauge with the fixed axis will look the following way:
 
 {sample}GAUGE\_Circular\_03{sample}
 
-###Ticks
+### Ticks
 
 At the moment our speedometer has only 4 ticks each 40 mph, that is not actually informative. Let's set the limits for our ticks, make major tickes appear each 10 mph and enable minor ticks.
 
@@ -161,11 +161,11 @@ Look at the sample to make it clear:
 
 {sample}GAUGE\_Circular\_05{sample}
 
-##Visualization
+## Visualization
 
 In this section we will talk about other elements of Gauges and demonstrate how to apply them.
 
-###Pointers
+### Pointers
 
 As you may remember, we have defined some data at the beginning of the article, but there's still no data shown on any of the samples. That's because we haven't enabled a pointer yet.
 
@@ -207,7 +207,7 @@ To bind the pointers to the axis and data we want them to show, we use {api:anyc
 
 For more information look up the [Pointers and Data](../Gauges/Pointers_and_Data) tutorial.
 
-###Cap
+### Cap
 
 Cap in gauges has no practical meaning: its purpose is to make an on-screen gauge to look more like a usual gauge. Let's enable and fix it to fit its look to the gauge.
 
@@ -245,7 +245,7 @@ Then we should put the name of the car company beside the cap to make the look o
 
 {sample}GAUGE\_Circular\_08{sample}
 
-##Range
+## Range
 
 ```
 //range
