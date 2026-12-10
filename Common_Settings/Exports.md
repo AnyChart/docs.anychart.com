@@ -81,17 +81,16 @@ saveAsPng({"width": 360,
 
 ### JPG
 
-With {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} you can set width, height, quality and forceTransparentWhite flag and in addition to file name:
+With {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} you can set width, height and quality in addition to file name:
 
 ```
 saveAsJpg({"width": 360,
            "height": 500,
            "quality": 0.3,
-           "forceTransparentWhite": false,
            "filename": "My Chart JPG"});
 ```
 
-A JPEG has no transparency, so the transparent and semi-transparent areas of a chart are saved by {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} on a white background. The `forceTransparentWhite` flag is kept for compatibility and does not change the result.
+A JPEG has no transparency, so a chart with a transparent background is saved by {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} on a white background.
 
 To launch the export you need to use these methods as shown:
 
