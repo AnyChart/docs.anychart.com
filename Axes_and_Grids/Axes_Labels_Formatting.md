@@ -230,6 +230,8 @@ staggerAxis.drawLastLabel(false);
 
 {sample}AGST\_Labels\_Formatting\_11{sample}
 
+By default, a long first or last label of a horizontal axis is kept inside the chart: it is moved inwards or wrapped between words. To keep it on one line, pass `false` to the {api:anychart.core.axes.Linear#wrapEdgeLabels}wrapEdgeLabels(){api} method of the axis; the label can then extend beyond the edge of the chart.
+
 ## Y-Axis Labels: Fixed Width
 
 It's possible to set fixed custom width for the Y-axis labels. This function may be of great use in dashboards when it's necessary to sync several charts left and/or right border, which is especially needed when they are displayed in a column and share the same X-axis arguments.
@@ -256,6 +258,8 @@ There is the same data with the Y-axis label width set to 70 pixels, which resul
 {sample}AGST\_Labels\_Formatting\_13{sample}
 
 Please note that width restriction can lead to wrapping the labels' content, so the label text might not fit the custom width. 
+
+A width in percent is counted from the chart width. To count it from the chart height on a vertical axis, pass `true` to the {api:anychart.core.axes.Linear#labelsPercentByOrientation}labelsPercentByOrientation(){api} method of the axis.
 
 ## X-Axis Labels: Fixed Width and Text Wrapping
 

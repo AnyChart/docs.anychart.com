@@ -3,8 +3,8 @@
 
 * [Overview](#overview)
 * [Compatibility](#compatibility)
-* [Drawer](#drawer)
- * [Point Renderer](#basic_drawer)
+* [Drawer](#rendering_object)
+ * [Point Renderer](#point_renderer)
  * [Shapes Manager](#shapes_manager)
  * [States](#states)
  * [Prepare and Finalize](#prepare_and_finalize)

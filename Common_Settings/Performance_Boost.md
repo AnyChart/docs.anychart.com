@@ -40,7 +40,7 @@ chart.decimationAlgorithm("lttb");
 
 ### Time Grouping
 
-A series on a date-time X scale can be drawn with one point per time interval. To enable it, use the {api:anychart.charts.Cartesian#dateTimeGrouping}dateTimeGrouping(){api} method; the interval follows the plot width and the visible range, so zooming changes it. With `true`, a value is averaged, open and close take the first and the last value, high and low take the highest and the lowest value; to combine the values in another way, pass `"sum"`, `"first"`, `"last"`, `"min"`, `"max"` or `"average"`, or a function that returns the row of an interval. By default, the grouping is disabled; a series in boost mode is not grouped.
+A series on a date-time X scale can be drawn with one point per time interval. To enable it, use the {api:anychart.charts.Cartesian#dateTimeGrouping}dateTimeGrouping(){api} method; the interval follows the plot width and the visible range, so zooming changes it. With `true`, a value is averaged, open and close take the first and the last value, high and low take the highest and the lowest value; to combine the values in another way, pass `"sum"`, `"first"`, `"last"`, `"min"`, `"max"` or `"average"`, or a function that returns the row of an interval. By default, the grouping is disabled. The grouping turns off automatic boost for the series, and `boostEnabled(true)` turns off the grouping.
 
 In the sample below, a line of points one minute apart is drawn with one point per time interval:
 
@@ -67,11 +67,11 @@ chart.boostThreshold(10000);
 
 A chart with many series can switch to boost mode by their number: {api:anychart.charts.Cartesian#boostSeriesThreshold}boostSeriesThreshold(){api} sets the number of line, column, bar and marker series at which they are all drawn in boost mode, whatever their point count. By default, the value is `0`, and the rule is off.
 
-Boost cannot draw a stack of line or stick series, a stacked 3D series, a stacked series of a Polar or Radar chart, or a chart in a browser without Canvas; such a series is drawn in SVG, and `boostEnabled(true)` on it logs a warning.
+Boost cannot draw a stack of stick or lollipop series, a stacked 3D series, a stacked series of a Polar or Radar chart, or a chart in a browser without Canvas; such a series is drawn in SVG, and `boostEnabled(true)` on it logs a warning.
 
 In boost mode:
 
-* the series are drawn on one layer above the SVG series of the chart;
+* the series are drawn on one Canvas layer, which takes the place of the series in the chart: above the grid, under the axes and their labels;
 * point labels and point markers are not drawn on the layer, and settings given to individual points in the data and hatch fills are not applied;
 * axes, titles, legends and the other elements of the chart stay SVG;
 * an ordinal X scale has at most 10 automatic ticks, unless its ticks are set with `maxCount()`, `interval()` or `set()`.
@@ -174,7 +174,7 @@ The redraw happens at the end of the current synchronous block; until then, the 
 </tr>
 <tr>
 <td>{api:anychart.charts.Cartesian#dateTimeGrouping}dateTimeGrouping(){api}</td>
-<td>false</td>
+<td>undefined</td>
 <td>Points are not grouped by time interval</td>
 </tr>
 <tr>
