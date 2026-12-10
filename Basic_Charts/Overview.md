@@ -1,5 +1,5 @@
 {:index 0.4}
-#Basic Charts
+# Basic Charts
 
 * [Overview](#overview)
 * [Supported Charts](#supported_charts)

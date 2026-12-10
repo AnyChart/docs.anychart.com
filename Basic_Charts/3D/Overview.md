@@ -154,7 +154,7 @@ In the sample below, the Y axis of a 3D Column chart is drawn on the back face.
 
 {sample}BCT\_3D\_05{sample}
 
-##Supported Types
+## Supported Types
 
 Here is the list of supported 3D charts:
 

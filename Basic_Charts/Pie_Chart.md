@@ -54,7 +54,7 @@ Alternatively, you can use the [Base](../Quick_Start/Modules#base) module, which
 
 Learn more: [Modules](../Quick_Start/Modules).
 
-##Quick Start
+## Quick Start
 
 To create a Pie chart, use the {api:anychart#pie}anychart.pie(){api} chart constructor, like in the following sample:
 
@@ -80,7 +80,7 @@ chart.draw();
 
 {sample}BCT\_Pie\_Chart\_01{sample}
 
-##General Settings
+## General Settings
 
 In AnyChart there are many settings that are configured in the same way for all chart types, including the Pie chart (for example, legend and interactivity settings).
 

@@ -238,7 +238,7 @@ The same works in code:
 
 * `select()` — select a card. Pass the node `id`, or pass the data item itself. It adds to the selection, so call it once per card
 * `unselect()` — clear the selection
-* {api:anychart.charts.OrgChart#getSelectedPoints}getSelectedPoints(){api} — the cards that are selected at the moment
+* {api:anychart.core.SeparateChart#getSelectedPoints}getSelectedPoints(){api} — the cards that are selected at the moment
 
 The chart dispatches the `"pointsSelect"` event whenever the selected set changes, and the listener reads the new set with `getSelectedPoints()`: [Event Listeners](../Common_Settings/Event_Listeners):
 
