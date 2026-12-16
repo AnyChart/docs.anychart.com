@@ -147,6 +147,8 @@ chart.xAxis().labels(false);
 chart.yAxis().labels(false);
 ```
 
+To move the Y-axis to the far edge of the floor, so that it does not stand in front of the surface, call the {api:anychart.core.axes.Surface#plane}plane(){api} method of the Y-axis with `'far'`.
+
 ### Grids
 
 Surface plot has three grids, each of them can be configured separately by using {api:anychart.charts.Surface#xGrid}xGrid{api}, {api:anychart.charts.Surface#yGrid}yGrid{api}, and {api:anychart.charts.Surface#zGrid}zGrid{api} methods.
@@ -193,3 +195,7 @@ colorRange.orientation('right');
 ```
 
 {sample}Surface\_Chart\_08{sample}
+
+### Markers and Droplines
+
+To show individual points over the surface, enable the {api:anychart.charts.Surface#markers}markers(){api} of the chart and pass the points, each as `[x, y, z]`, to their {api:anychart.core.surface.markers.Controller#data}data(){api} method. The {api:anychart.core.surface.markers.Controller#droplines}droplines(){api} of the markers draw a line from each point down to the floor; their {api:anychart.core.surface.markers.droplines.Controller#planes}planes(){api} method adds lines to the walls.

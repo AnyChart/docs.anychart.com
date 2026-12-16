@@ -97,3 +97,22 @@ series_sydney.stroke("#000");
 ```
 
 {sample}STOCK\_Column\_04{sample}
+
+### Zero Points
+
+To hide the points whose value is 0, use the {api:anychart.core.stock.series.Column#zeroPointsVisible}zeroPointsVisible(){api} method with `false`. By default, zero points are drawn.
+
+- A hidden zero point is not drawn even when {api:anychart.core.stock.series.Column#minPointLength}minPointLength(){api} is set.
+- The other columns keep their places.
+- A point with no value (null) is not a zero point and stays as it is.
+
+```
+// draw small values with the length of at least 10 pixels
+series.minPointLength(10);
+// do not draw the points whose value is 0
+series.zeroPointsVisible(false);
+```
+
+In the sample below, use the checkbox to draw or hide the zero points.
+
+{sample}STOCK\_Column\_05{sample}

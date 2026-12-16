@@ -3,7 +3,7 @@
 
 ## Overview
 
-In this article, you can learn about the main general settings of annotations, allowing to [hardcode](#hardcoding) or [draw](#drawing) them, [bind them to axes](#binding_to_axes), and configure [visual settings](#appearance) and [hover gap](#hover_gap).
+In this article, you can learn about the main general settings of annotations, allowing to [hardcode](#hardcoding) or [draw](#drawing) them, [bind them to axes](#binding_to_axes), configure [visual settings](#appearance) and [hover gap](#hover_gap), and handle [hover events and tooltips](#events_and_tooltip).
 
 ## Modules
 
@@ -132,6 +132,29 @@ controller.ellipse({
 ```
 
 {sample}STOCK\_Drawing\_General\_04{sample}
+
+## Events and Tooltip
+
+When the pointer enters an annotation, the chart dispatches the `annotationMouseOver` event, and when the pointer leaves it, the chart dispatches the `annotationMouseOut` event. Both events carry the annotation in the `annotation` field. To handle them, use the {api:anychart.core.Base#listen}listen(){api} method of the chart:
+
+```
+chart.listen("annotationMouseOver", function (e) {
+    chart.title("Annotations: Pointer over the " + e.annotation.getType());
+});
+```
+
+To show a tooltip while the pointer is over an annotation, enable it with the {api:anychart.core.annotations.Base#tooltip}tooltip(){api} method; by default, it is disabled. The tooltip shows the annotation type and the anchors of the annotation. To change the text, use the {api:anychart.core.ui.Tooltip#format}format(){api} method:
+
+```
+ellipse.tooltip().enabled(true);
+ellipse.tooltip().format(function () {
+    return this.type + ": " + this.valueAnchor + " - " + this.secondValueAnchor;
+});
+```
+
+In the sample below, the tooltip of the Ellipse annotation shows its value anchors, and the chart title names the annotation under the pointer:
+
+{sample}STOCK\_Drawing\_General\_08{sample}
 
 ## Forbidding Editing
 

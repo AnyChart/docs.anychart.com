@@ -98,6 +98,7 @@ Pass data to the {api:anychart#arcDiagram}anychart.arcDiagram(){api} chart const
 * `to` — the name of the target node
 * `weight` — the weight of the link (sets its thickness)
 * `group` — optional; a named group for the link's nodes
+* `labelPosition` — optional; the place of the link label (see [Link Labels](#link_labels))
 
 Pass the links as objects, or map the columns of an {api:anychart.data#set}anychart.data.set(){api} with {api:anychart.data.Set#mapAs}mapAs(){api}:
 
@@ -129,15 +130,17 @@ A node has three [states](../Common_Settings/Interactivity/States): **normal**, 
 
 #### Node Size
 
-A node is drawn as a circle whose size follows its weight, so the heaviest node is the largest one. To keep the weighted sizes inside a range, call `minNodeSize()` and `maxNodeSize()`:
+The size of a node follows its weight: the heaviest node is 20 pixels across, the lighter nodes are proportionally smaller, but not smaller than 6 pixels. To change these limits, use the {api:anychart.charts.ArcDiagram#minNodeSize}minNodeSize(){api} and {api:anychart.charts.ArcDiagram#maxNodeSize}maxNodeSize(){api} methods. To stretch the sizes over the whole range between the limits, so that the heaviest node takes the maximum and the lightest the minimum, call {api:anychart.charts.ArcDiagram#scaleNodeSizes}scaleNodeSizes(){api} with `true`:
 
 ```
 // keep the weighted sizes between the two bounds
-chart.minNodeSize(10);
-chart.maxNodeSize(16);
+chart.minNodeSize(4);
+chart.maxNodeSize(24);
+// map the node weights into the range between the two bounds
+chart.scaleNodeSizes(true);
 ```
 
-In the sample below, the sliders set the two bounds:
+In the sample below, the sliders set the two bounds, and the checkbox turns the stretching on and off:
 
 {sample}BCT\_Arc\_Diagram\_13{sample}
 
@@ -248,7 +251,7 @@ In the sample below, the radios switch the thickness between a number, the weigh
 
 #### Link Labels
 
-Link [labels](../Common_Settings/Labels) are hidden by default. To show them, enable the labels of the normal state and set their format:
+To show the [labels](../Common_Settings/Labels) of every link, enable the labels of the normal state and set their format:
 
 ```
 // show the weight of each link
@@ -256,7 +259,22 @@ chart.link().normal().labels().enabled(true);
 chart.link().normal().labels().format("{%value}");
 ```
 
-In the sample below, each link carries its weight:
+By default, only the link under the pointer shows its weight in a label; to hide that label too, call `link().hovered().labels().enabled(false)`.
+
+To place the labels along their links, pass one of these values to the {api:anychart.core.ui.LabelsFactory#position}position(){api} method of the labels:
+
+* `"start"` — by the source node
+* `"middle"` (default) — at the apex of the arc
+* `"end"` — by the target node
+
+```
+// place each label by the target node of its link
+chart.link().normal().labels().position("end");
+```
+
+The hovered and selected states can set a position of their own. The `labelPosition` field of a data row places the label of its link and overrides the labels settings.
+
+In the sample below, each link carries its weight, and the controls move the labels along the links:
 
 {sample}BCT\_Arc\_Diagram\_06{sample}
 
@@ -274,6 +292,8 @@ In the gradient mode the nodes take a gradient fill too. The mode can be changed
 // blend each link from the color of its source node to the color of its target node
 chart.colorMode("gradient");
 ```
+
+A link takes the fill of its node, including a fill set with `node().fill()`; to color the links by the palette colors of the nodes regardless, call {api:anychart.charts.ArcDiagram#linkColorFromNode}linkColorFromNode(){api} with `false`.
 
 To style the states of the links, use the {api:anychart.core.StateSettings#fill}fill(){api} method. A function receives `sourceColor`, the base color of the link:
 
@@ -343,13 +363,17 @@ Both methods work on a chart that is already drawn. In the sample below, the con
 
 ### Placement
 
-The {api:anychart.charts.ArcDiagram#nodesSpan}nodesSpan(){api} method sets how much of the node line the row of nodes takes: a number is a length in pixels, a string such as `"60%"` is a share of the line (`"85%"` by default). The rest of the line becomes the gaps between the nodes.
+The {api:anychart.charts.ArcDiagram#nodesSpan}nodesSpan(){api} method sets how much of the node line the row of nodes takes: a number is a length in pixels, a string such as `"60%"` is a share of the line (`"85%"` by default). The rest of the line widens the gaps between the nodes.
+
+The {api:anychart.charts.ArcDiagram#nodeSpacing}nodeSpacing(){api} method sets the gap between neighboring nodes: a number or a string such as `"40px"` is a length in pixels, a string such as `"10%"` is a share of the node line (30 pixels by default). When the row does not fit into the span, the nodes are drawn smaller and the gaps are kept; to let the gaps shrink with the nodes, call {api:anychart.charts.ArcDiagram#keepNodeSpacing}keepNodeSpacing(){api} with `false`.
 
 The {api:anychart.charts.ArcDiagram#curvature}curvature(){api} method sets the height of the links: values below 1 flatten them, values above 1 make them taller (1 by default).
 
 ```
 // give the row of nodes most of the node line
 chart.nodesSpan("85%");
+// set the gap between neighboring nodes as a share of the node line
+chart.nodeSpacing("10%");
 
 // set the height of the links and curve them below the node line
 chart.curvature(0.8);
@@ -362,7 +386,7 @@ function changeNodesSpan(value) {
 }
 ```
 
-Both methods work on a chart that is already drawn. In the sample below, the sliders set the span and the curvature; the links stay below the node line:
+These methods work on a chart that is already drawn. In the sample below, the sliders set the span, the curvature, and the node spacing, and the checkbox lets the gaps shrink with the nodes; the links stay below the node line:
 
 {sample}BCT\_Arc\_Diagram\_11{sample}
 
@@ -397,3 +421,20 @@ Every order works on a chart that is already drawn. In the sample below, the con
 
 {sample}BCT\_Arc\_Diagram\_12{sample}
 
+### Events
+
+Nodes and links dispatch point events when you point at them or click them: `pointClick`, `pointDblClick`, `pointMouseDown`, `pointMouseUp`, `pointMouseOver`, `pointMouseOut`, and `pointMouseMove`. To handle an event, add an [event listener](../Common_Settings/Event_Listeners) with the {api:anychart.charts.ArcDiagram#listen}listen(){api} method. The `elementType` field of the event is `"node"` or `"link"`; a node event carries `nodeId`, a link event carries `from`, `to`, and `weight`:
+
+```
+// show the clicked node or link
+chart.listen("pointClick", function (e) {
+  var text = e.elementType == "node" ? e.nodeId : e.from + " -> " + e.to + ": " + e.weight;
+  document.getElementById("clickedValue").value = text;
+});
+```
+
+After a click changes the selection, the chart dispatches `pointsSelect`, and {api:anychart.charts.ArcDiagram#getSelectedPoints}getSelectedPoints(){api} returns the selected links as points; a selected node is represented by its links.
+
+In the sample below, click a node or a link to see it and the data rows of the selected links above the chart:
+
+{sample}BCT\_Arc\_Diagram\_16{sample}

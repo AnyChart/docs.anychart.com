@@ -58,7 +58,7 @@ Alternatively, you can use the [Base](../Quick_Start/Modules#base) module, which
 
 Learn more: [Modules](../Quick_Start/Modules).
 
-##Quick Start
+## Quick Start
 
 To create a Range Step Area series, use the {api:anychart.charts.Cartesian#rangeStepArea}rangeStepArea(){api} method (before, of course, you should create a chart by using {api:anychart#area}anychart.area(){api} or any other cartesian chart constructor).
 

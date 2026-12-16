@@ -412,6 +412,9 @@ The `dateTimeFormat` formatting parameter allows setting date/time patterns. Use
 <tr><td>'</td><td>escape for text</td><td>'Date='</td></tr>
 <tr><td>'</td><td>single quote</td><td>'o''clock'</td></tr></table>
 
+The week number (`w`) changes on the first day of the week of the locale.
+With the default locale, where the week starts on Sunday, a Sunday gets the number of the week that begins on it.
+
 ### Samples
 
 In the next sample we have formatted the scale according to the Old British currency system (before 1971), when \u00a31 was equivalent to 20 shillings and 1 shilling = 12 pence.
@@ -625,7 +628,7 @@ Here is a sample with additional information in the chart tooltip. Full informat
 
 {sample}CS\_format\_08{sample}
 
-####Series Meta
+#### Series Meta
 
 You can add extra parameters not only to the data points but to series too. Let's add an extra parameter as to the series of OHLC chart and show it with format.
 
@@ -665,7 +668,7 @@ labels_2.format(function() {
 
 {sample}CS\_format\_09{sample}
 
-####getStat
+#### getStat
 
 This method is to be used when you want to obtain various statistical information from a chart. Read more about this in [Statistics](Statistics) article.
 

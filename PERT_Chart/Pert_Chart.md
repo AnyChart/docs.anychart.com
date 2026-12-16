@@ -52,6 +52,8 @@ In AnyChart there are many settings that are configured in the same way for all 
 
 Read the overview of general settings: [General Settings](../Basic_Charts/General_Settings).
 
+A PERT chart supports [Performance Boost](../Common_Settings/Performance_Boost): to enable boost mode, use the {api:anychart.charts.Pert#boostEnabled}boostEnabled(){api} method. By default, it is disabled.
+
 ## Special Settings
 
 ### Interactivity
@@ -211,8 +213,8 @@ Critical Path consists of milestones and tasks. If nothing special is set for th
 // set critical path milestones colors
 milestones = chart.criticalPath().milestones();
 milestones.fill("#ffab91");
-milestones.hoverFill("#ff6e40");
-milestones.selectFill("#ff6e40");
+milestones.hovered().fill("#ff6e40");
+milestones.selected().fill("#ff6e40");
 milestones.labels().fontColor("#86614e");
 // set critical tasks stroke
 tasks = chart.criticalPath().tasks();

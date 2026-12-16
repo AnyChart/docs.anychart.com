@@ -109,7 +109,7 @@ In the sample below, there is a 3D Column chart with the Z-aspect set to 100% (t
 
 ```
 // configure the z-aspect of the chart
-chart.zAspect("100%"");
+chart.zAspect("100%");
 ```
 
 {sample}BCT\_3D\_03{sample}
@@ -139,7 +139,22 @@ var series3 = chart.column(seriesData_3);
 
 {sample}BCT\_3D\_04{sample}
 
-##Supported Types
+### Y-Axes Plane
+
+The Y axes of 3D Column, Bar, Area, and Line charts can be drawn on the back face of the chart, behind the series. To do so, call the {api:anychart.charts.Cartesian3d#yAxesPlane}yAxesPlane(){api} method with `"far"`; with `"near"`, the default, the axes are drawn on the front face:
+
+```
+// draw the y-axes on the back face of the chart
+chart.yAxesPlane("far");
+```
+
+The setting does not move a Y axis pinned with the `value()` method.
+
+In the sample below, the Y axis of a 3D Column chart is drawn on the back face.
+
+{sample}BCT\_3D\_05{sample}
+
+## Supported Types
 
 Here is the list of supported 3D charts:
 

@@ -7,7 +7,7 @@ Read this article when you want a grid the user can drive without the mouse, whe
 
 ## Keyboard Shortcuts
 
-The grid root has `tabindex="0"`, so the user can Tab into it and then use these keys. On macOS, use Cmd where the table says Ctrl.
+The grid root has `tabindex="0"`, so the user can Tab into it and then use these keys. On macOS, use Cmd where the table says Ctrl. The exceptions are Ctrl+Home and Ctrl+End: they work with the Control key only.
 
 <table class="dtTABLE" width="700">
 <tbody>
@@ -75,6 +75,8 @@ The grid changes a value that starts with `=`, so a spreadsheet does not run it 
 ### Paste and Cell Focus
 
 `paste()` is the exception: it ignores the selection. It starts at the cell that has the keyboard focus, and from there it fills the cells below and to the right. The grid clears that focus on every data or filter change, so with no focused cell `paste()` does nothing at all. Let the user Tab into the grid and move with the arrow keys first.
+
+To keep pasted text that starts like a formula as plain text, use the {api:anychart.core.dataSheet.Clipboard#sanitizePaste}sanitizePaste(){api} method. With `sanitizePaste(true)`, a pasted value that starts with `=`, `+`, `-` or `@` gets a leading single quote; a number such as `-5` is kept as a number. A column validator checks the value as it was pasted. By default, the option is off, and the grid stores what the clipboard holds.
 
 ### Clipboard Events
 

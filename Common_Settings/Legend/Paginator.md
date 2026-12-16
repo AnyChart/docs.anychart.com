@@ -33,4 +33,15 @@ chart.draw();
 paginator.currentPage(2);
 ```
 
+To track the page of the legend, add an [event listener](../Event_Listeners) for the `pagechange` event of the legend with the {api:anychart.core.Base#listen}listen(){api} method. It fires when the page changes, whether the user clicks the paginator buttons or the {api:anychart.core.ui.Paginator#currentPage}currentPage(){api} method switches it. The event object holds the `page` and `previousPage` numbers, counted from 1:
+
+```
+// show the current page in the chart title when the page changes
+legend.listen("pagechange", function (e) {
+  chart.title("Legend: Paginator, page " + e.page);
+});
+```
+
+In the sample below, the title shows the current page of the legend:
+
 {sample}CS\_Legend\_Paginator{sample}

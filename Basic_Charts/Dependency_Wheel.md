@@ -94,7 +94,9 @@ Pass the data to the {api:anychart#dependencyWheel}anychart.dependencyWheel(){ap
 
 * `from` — the name of the source node
 * `to` — the name of the target node
-* `weight` — the weight of the link, which sets its thickness
+* `weight` — the weight of the link, which sets its thickness; a negative weight is drawn only as described in [Negative Weights](#negative_weights)
+
+A row is skipped when `from` or `to` is empty or when its weight is zero or not a number. A row whose `from` equals its `to` is drawn only as a [self-link](#self-links).
 
 The same node name can appear in the `from` field of one row and in the `to` field of another. It is still one node, and it works as both a source and a target. Its arc shows the total of its incoming and outgoing flows. In the sample below, `Tokyo` works this way: its arc covers the flights arriving from `Paris` together with those departing to `NYC` and `Dubai`.
 
@@ -119,6 +121,19 @@ var chart = anychart.dependencyWheel(mapping);
 
 {sample}BCT\_Dependency\_Wheel\_02{sample}
 
+#### Link End Widths
+
+A link can be narrower at one end: the optional `fromWeight` and `toWeight` fields of a row set its width at the source and at the target node, and an end without its own value takes the `weight`:
+
+```
+{from: "Paris", to: "Tokyo", weight: 18, toWeight: 9},
+{from: "Tokyo", to: "NYC", weight: 10, fromWeight: 4},
+```
+
+In the sample below, the link from `Paris` to `Tokyo` is narrower at `Tokyo`, and the link from `Tokyo` to `NYC` is narrower at `Tokyo`:
+
+{sample}BCT\_Dependency\_Wheel\_15{sample}
+
 ### Nodes
 
 Set the node arcs with the {api:anychart.charts.DependencyWheel#node}node(){api} method. It works in each of the three [states](../Common_Settings/Interactivity/States): normal, hovered, and selected.
@@ -138,6 +153,19 @@ chart.nodeWidth(30);
 
 {sample}BCT\_Dependency\_Wheel\_03{sample}
 
+#### Node Sizes
+
+The arc of a node is as long as the sum of the weights of its links: with weights 18, 14 and 8, the arc of the node is 40. To set this number yourself, pass an object of node names and sizes to the {api:anychart.charts.DependencyWheel#nodes}nodes(){api} method; a size larger than the sum of the links leaves part of the arc empty, a smaller one narrows the links to fit:
+
+```
+// set the arc sizes of two nodes: Paris gets less than its links, Cairo gets more
+chart.nodes({Paris: {size: 20}, Cairo: {size: 20}});
+```
+
+In the sample below, the arc of `Paris` is shorter than its links and the arc of `Cairo` is longer:
+
+{sample}BCT\_Dependency\_Wheel\_16{sample}
+
 #### Node Labels
 
 [Labels](../Common_Settings/Labels) of the nodes are enabled by default and show the node name. Set the base settings with the {api:anychart.core.StateSettings#labels}labels(){api} method of the normal state; the hovered and selected states override the settings you give them and inherit the rest. Font settings and [text formatters](../Common_Settings/Text_Formatters) are available:
@@ -147,7 +175,7 @@ chart.nodeWidth(30);
 chart.node().normal().labels().format("{%name}: {%weight} flights");
 ```
 
-A label that overlaps an already drawn label is hidden by default. To control this behavior, use the {api:anychart.charts.DependencyWheel#dropOverlappedLabels}dropOverlappedLabels(){api} method:
+A label that overlaps an already drawn label is hidden by default. With the `"radial"` [label position](#label_position), a label that does not fit into the chart is hidden too. To control this behavior, use the {api:anychart.charts.DependencyWheel#dropOverlappedLabels}dropOverlappedLabels(){api} method:
 
 ```
 // show every label, even if some of them collide
@@ -160,7 +188,7 @@ In the sample below, the label of each city shows its flights:
 
 #### Label Position
 
-A node label has three positions, set with `labels().position()`: `"circular"`, the default, bends the label along the ring; `"tangential"` draws it as a straight line of text beside the ring; `"radial"` runs it outward from the center, along the ray of its node. A radial label takes room from the ring, so keep its text short:
+A node label can be placed in three ways with `labels().position()`: `"circular"` (default) bends it along the ring, `"tangential"` draws it as straight text beside the ring, `"radial"` runs it outward from the center. Radial labels take room from the ring, so keep their text short; a label that does not fit is hidden:
 
 ```
 // run the node labels outward from the center and name the airports by their codes
@@ -168,22 +196,7 @@ chart.node().normal().labels().position("radial");
 chart.node().normal().labels().format(airportCode);
 ```
 
-The position works on a chart that is already drawn, so a control can switch it, and the text can follow the position:
-
-```
-// place the node labels and fit the text to the position: the city along the ring or beside it, the airport code outward from the center
-function changeLabelPosition(value) {
-  var labels = chart.node().normal().labels();
-  if (value == "radial") {
-    labels.format(airportCode);
-  } else {
-    labels.format("{%name}");
-  }
-  labels.position(value);
-}
-```
-
-In the sample below, the radios switch the position of the labels: the city along the ring or beside it, the airport code outward from the center:
+In the sample below, the radios switch the position of the labels; the radial position shows the airport codes:
 
 {sample}BCT\_Dependency\_Wheel\_12{sample}
 
@@ -237,11 +250,9 @@ In the sample below, the title of the tooltip carries the flights of the city, a
 
 Set the links with the {api:anychart.charts.DependencyWheel#link}link(){api} method. Like [nodes](#nodes), it works in three states. A link is hovered when you point at it. It is selected when you click it. Hovering or selecting a node also highlights its links. Hovering or selecting a link also highlights its two end nodes. The click gestures and the settings that change them are the same as for [nodes](#nodes).
 
-Link [labels](../Common_Settings/Labels) are hidden by default. Turning them on in the normal state shows a label on every link at once, each one placed at the middle of its band. This works well when there are only a few links. When there are many, use the [link tooltip](#link_tooltip) instead.
-
 #### Link Colors
 
-A link is drawn with a fill only, and its base color comes from [Link Color Mode](#link_color_mode). To style the states, use the {api:anychart.core.StateSettings#fill}fill(){api} method. If you derive the state fills from `sourceColor`, a link keeps its own color and only becomes darker:
+The base color of a link comes from [Link Color Mode](#link_color_mode). To style the states, use the {api:anychart.core.StateSettings#fill}fill(){api} method. If you derive the state fills from `sourceColor`, a link keeps its own color and only becomes darker:
 
 ```
 // link states: a link keeps its own color and only deepens
@@ -253,6 +264,13 @@ chart.link().selected().fill(function () {
 });
 ```
 
+To outline the links, use the {api:anychart.core.StateSettings#stroke}stroke(){api} method; by default, a link has no stroke. A stroke of the normal state applies to the hovered and selected states too, unless they set their own:
+
+```
+// outline the links: the hovered and selected states keep this stroke
+chart.link().normal().stroke("#1b2740", 1);
+```
+
 To draw a hatch pattern over the links, use the {api:anychart.core.dependencyWheel.elements.Link#hatchFill}hatchFill(){api} method:
 
 ```
@@ -260,7 +278,7 @@ To draw a hatch pattern over the links, use the {api:anychart.core.dependencyWhe
 chart.link().hatchFill("backward-diagonal", "#ffffff", 1, 8);
 ```
 
-In the sample below, the links carry a white hatch pattern. Hover or click a link to see how its fill becomes darker:
+In the sample below, the links carry a dark outline and a white hatch pattern. Hover or click a link to see how its fill becomes darker:
 
 {sample}BCT\_Dependency\_Wheel\_05{sample}
 
@@ -273,6 +291,8 @@ The {api:anychart.charts.DependencyWheel#colorMode}colorMode(){api} method sets 
 * `"gradient"` — a link blends from the source color to the target color. The {api:anychart.charts.DependencyWheel#reverseGradient}reverseGradient(){api} method flips the direction of the blend
 
 The mode sets only the base color of the links. The nodes keep their palette colors in every mode (see [Node Colors](#node_colors)).
+
+The color of a node is the fill it is painted with, so a node colored with `node().fill()` passes that color to its links. To color the links by the palette colors of the nodes instead, call the {api:anychart.charts.DependencyWheel#linkColorFromNode}linkColorFromNode(){api} method with `false`.
 
 The mode works on a chart that is already drawn, so a control can switch it without rebuilding the chart. Use the buttons in the sample below to compare all four results:
 
@@ -289,9 +309,63 @@ function changeColorMode(value) {
 
 {sample}BCT\_Dependency\_Wheel\_06{sample}
 
+#### Link Labels
+
+Link [labels](../Common_Settings/Labels) are hidden by default; enable them in the normal state to show a label on every link. The `position()` setting of the {api:anychart.core.dependencyWheel.elements.Link#labels}labels(){api} places them at the `"start"` of the link, by the source node (default), in the `"middle"`, or at the `"end"`, by the target node; the `labelPosition` field of a data row overrides it for one link:
+
+```
+// show the weekly flights on every link
+chart.link().normal().labels().enabled(true);
+// place each label at the end of its link, by the target node
+chart.link().normal().labels().position("end");
+```
+
+In the sample below, the radios move the labels along their links:
+
+{sample}BCT\_Dependency\_Wheel\_17{sample}
+
+#### Link Arrows
+
+To end each link with an arrowhead at its target node, use the {api:anychart.core.dependencyWheel.elements.Link#arrow}arrow(){api} method; by default, arrowheads are off. The height of an arrowhead follows the width of the link end; the `size` field of an object, such as `{size: 12}`, sets it in pixels. The hovered and selected states can set arrowheads of their own:
+
+```
+// end each link with an arrowhead at its target node
+chart.link().arrow(true);
+```
+
+In the sample below, every link points to its target node:
+
+{sample}BCT\_Dependency\_Wheel\_18{sample}
+
+#### Self-Links
+
+A row whose `from` equals its `to` is a link from a node to itself. Such rows are drawn only with {api:anychart.charts.DependencyWheel#selfLinks}selfLinks(){api} set to `true`, as a loop on the arc of the node:
+
+```
+// draw the rows from a team to itself as loops
+chart.selfLinks(true);
+```
+
+In the sample below, the tickets a team handles itself are the loops:
+
+{sample}BCT\_Dependency\_Wheel\_19{sample}
+
+#### Negative Weights
+
+A row with a negative weight is not drawn, and the console warns about it. To draw such rows, set {api:anychart.charts.DependencyWheel#negativeMode}negativeMode(){api} to `"hatch"`, a hatch pattern over the usual color, or `"fill"`, a separate fill; the width of the link is the absolute value of its weight. The {api:anychart.core.dependencyWheel.elements.Link#negative}negative(){api} method of the links sets the fill, stroke and hatch pattern of these links:
+
+```
+// draw the links with a negative weight with a hatch pattern
+chart.negativeMode("hatch");
+```
+
+In the sample below, the routes that lost flights have negative weights, and the radios switch the mode:
+
+{sample}BCT\_Dependency\_Wheel\_20{sample}
+
 #### Link Tooltip
 
-Links have a [tooltip](../Common_Settings/Tooltip) of their own, but by default it uses the format of the [node tooltip](#node_tooltip), and node tokens show no value for a link. A tooltip set with {api:anychart.core.Chart#tooltip}chart.tooltip(){api} also applies to both nodes and links. To set the link tooltip separately, use `link().tooltip()`:
+Links have a [tooltip](../Common_Settings/Tooltip) of their own. By default, its title names the two end nodes of the link, and its text shows the weight of the link. A tooltip set with {api:anychart.core.Chart#tooltip}chart.tooltip(){api} also applies to both nodes and links. To set the link tooltip separately, use `link().tooltip()`:
 
 ```
 // the tooltip of a link names the route and its weekly flights
@@ -385,3 +459,30 @@ function byDataOrder(node1, node2) {
 
 {sample}BCT\_Dependency\_Wheel\_11{sample}
 
+#### Link Ends Order
+
+The {api:anychart.charts.DependencyWheel#linkSortOrder}linkSortOrder(){api} method orders the link ends along the arc of each node: `"data"` (default) keeps the order of the data rows, `"asc"` and `"desc"` sort them by weight, and a compare function of two link ends sorts them your way:
+
+```
+// order the link ends on each node arc from the largest weight to the smallest
+chart.linkSortOrder("desc");
+```
+
+In the sample below, the radios switch the order of the link ends:
+
+{sample}BCT\_Dependency\_Wheel\_21{sample}
+
+### Events
+
+Nodes and links dispatch the point [events](../Common_Settings/Event_Listeners), such as `pointClick` and `pointMouseOver`; the `elementType` field of an event is `"node"` or `"link"`, a node event carries `nodeId`, a link event `from`, `to` and `weight`. A click that changes the selection also dispatches `pointsSelect`, and {api:anychart.charts.DependencyWheel#getSelectedPoints}getSelectedPoints(){api} returns the selected links:
+
+```
+// show the number of selected links in the title
+chart.listen("pointsSelect", function () {
+  chart.title("Selected links: " + chart.getSelectedPoints().length);
+});
+```
+
+In the sample below, `Tokyo` is selected with its links. Click a node or a link to see the number of selected links in the title:
+
+{sample}BCT\_Dependency\_Wheel\_22{sample}

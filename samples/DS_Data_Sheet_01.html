@@ -12,10 +12,16 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/fonts/css/anychart-font.min.css" />
 
     <style>
-        html, body, #container { width: 100%; height: 100%; margin: 0; padding: 0; }
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; }
+        #controls { padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; }
+        #container { flex: 1; }
     </style>
 </head>
 <body>
+<div id="controls">
+    <label><input type="checkbox" onclick="scanAllRows(this.checked)"> scan every row for columns</label>
+</div>
 <div id="container"></div>
 <script>
 anychart.onDocumentReady(function () {
@@ -29,11 +35,12 @@ anychart.onDocumentReady(function () {
     {id: 5, product: "Keyboard", category: "Tech", price: 80, stock: 240, status: "In stock"},
     {id: 6, product: "Lamp", category: "Office", price: 45, stock: 0, status: "Out of stock"},
     {id: 7, product: "Headset", category: "Tech", price: 220, stock: 76, status: "In stock"},
-    {id: 8, product: "Cabinet", category: "Office", price: 640, stock: 8, status: "Low"}
+    {id: 8, product: "Cabinet", category: "Office", price: 640, stock: 8, status: "Low"},
+    {id: 9, product: "Printer", category: "Tech", price: 310, stock: 15, status: "In stock", supplier: "Northwind"}
   ];
 
   // create a data sheet
-  var chart = anychart.dataSheet(data);
+  chart = anychart.dataSheet(data);
 
   // set the container id
   chart.container("container");
@@ -41,6 +48,11 @@ anychart.onDocumentReady(function () {
   // initiate drawing the data sheet
   chart.draw();
 });
+
+function scanAllRows(value) {
+  // scan every row or only the first row for column names
+  chart.autoColumnScan(value ? Infinity : 1);
+}
 </script>
 </body>
 </html>

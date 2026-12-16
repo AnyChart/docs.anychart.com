@@ -28,7 +28,7 @@ anychart.onDocumentReady(function () {
   var data = anychart.data.set([
     ["John" , 10000, 12000],
     ["Jake" , 12000, 15000],
-    ["Peter" , 18000, 16000],
+    ["Peter" , 18000, null],
     ["James" , 11000, 13000],
     ["Mary" , 9000, 19000]
   ]);
@@ -53,6 +53,12 @@ anychart.onDocumentReady(function () {
   var tooltip = chart.tooltip();
   // set display mode
   tooltip.displayMode("union");
+  // show the points without a value
+  tooltip.showMissing(true);
+  // format the line of a point without a value
+  tooltip.format(function () {
+    return this.seriesName + ": " + (this.isMissing ? "no data" : this.value);
+  });
 
   // draw
   chart.container("container");

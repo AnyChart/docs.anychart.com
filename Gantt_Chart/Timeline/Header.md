@@ -164,6 +164,29 @@ header.level(0).format(function() {
 
 {sample :height 220}GANTT\_Timeline\_Header\_08{sample}
 
+To set the date formats of an individual level, use the {api:anychart.core.gantt.TimeLineHeader.Level#formats}formats(){api} method. List the formats in order of preference: the level uses the first format that fits its cells.
+
+A format can be either a date-time pattern or a function that returns the label text. The function receives an object with the `tickValue`, `end`, `unit`, `count`, and `scale` fields, which are also available through `this`.
+
+In a week level, the `ww` pattern shows the number of the week a cell covers, counted from the first day of the week set in the locale.
+
+When none of the formats fits the cell, the label is cut at the cell edge; the {api:anychart.core.gantt.TimeLineHeader.LevelWrapper#labelOverflow}labelOverflow(){api} method of the level can shrink its font instead.
+
+In the sample below, the week level has a function and a pattern as its formats:
+
+```
+// set the formats of the first level of the timeline header
+var header = chart.getTimeline().header();
+header.level(0).formats([
+  function() {
+    return "Week " + anychart.format.dateTime(this.tickValue, "ww");
+  },
+  "ww"
+]);
+```
+
+{sample :height 220}GANTT\_Timeline\_Header\_10{sample}
+
 ## Level Height
 
 You can change the height of an [individual level](#individual_levels) by using the {api:anychart.core.gantt.TimeLineHeader.LevelWrapper#height}height(){api} method.

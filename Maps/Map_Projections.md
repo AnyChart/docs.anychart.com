@@ -1,7 +1,7 @@
 {:index 13}
 # Map Projections
 
-##Overview
+## Overview
 
 A map projection is any method used in cartography to represent the two-dimensional curved surface of the earth or other body on a plane. The term "projection" here refers to any function defined on the earth's surface and with values on the plane, and not necessarily a geometric projection.  
   
@@ -15,7 +15,7 @@ Depending on your visualization task you can choose what projection to use in yo
 
 *Important:* not only you can change the projection of a map, you can also change projection of any selected region (feature) using {api:anychart.charts.Map#featureCrs}featureCrs(){api} method, see [Changing Region projection](#changing_region_projection) section for this. This feature can come in particularly handy when you need to create a custom map with small regions or a region located in high/low latitudes.
 
-##Setting Map Projection
+## Setting Map Projection
 
 To set map projection you should set its type using the {api:anychart.charts.Map#crs}crs(){api} method:
 
@@ -93,7 +93,7 @@ K. H. Wagner in 1932.</td>
 </tr>
 </tbody></table>
 
-###Aitoff
+### Aitoff
 
 World map in Aitoff projection:
 
@@ -105,7 +105,7 @@ map.crs("aitoff");
 
 {sample}Maps\_Projections\_01{sample}
 
-###August
+### August
 
 World map in August projection:
 
@@ -117,7 +117,7 @@ map.crs("august");
 
 {sample}Maps\_Projections\_02{sample}
 
-###Bonne
+### Bonne
 
 World map in August projection:
 
@@ -129,7 +129,7 @@ map.crs("bonne");
 
 {sample}Maps\_Projections\_03{sample}
 
-###Eckert1
+### Eckert1
 
 World map in Eckert1 projection:
 
@@ -141,7 +141,7 @@ map.crs("eckert1");
 
 {sample}Maps\_Projections\_04{sample}
 
-###Eckert3
+### Eckert3
 
 World map in Eckert3 projection:
 
@@ -153,7 +153,7 @@ map.crs("eckert3");
 
 {sample}Maps\_Projections\_05{sample}
 
-###Equirectangular
+### Equirectangular
 
 World map in Equirectangular projection:
 
@@ -165,7 +165,7 @@ map.crs("equirectangular");
 
 {sample}Maps\_Projections\_06{sample}
 
-###Fahey
+### Fahey
 
 World map in Fahey projection:
 
@@ -177,7 +177,7 @@ map.crs("fahey");
 
 {sample}Maps\_Projections\_07{sample}
 
-###Hammer
+### Hammer
 
 World map in Hammer projection:
 
@@ -189,7 +189,7 @@ map.crs("hammer");
 
 {sample}Maps\_Projections\_08{sample}
 
-###Mercator
+### Mercator
 
 World map in Mercator projection:
 
@@ -201,7 +201,7 @@ map.crs("mercator");
 
 {sample}Maps\_Projections\_09{sample}
 
-###Orthographic
+### Orthographic
 
 World map in Orthographic projection:
 
@@ -213,7 +213,7 @@ map.crs("orthographic");
 
 {sample}Maps\_Projections\_10{sample}
 
-###Robinson
+### Robinson
 
 World map in Robinson projection:
 
@@ -225,7 +225,7 @@ map.crs("robinson");
 
 {sample}Maps\_Projections\_11{sample}
 
-###Wagner6
+### Wagner6
 
 World map in Wagner6 projection:
 
@@ -237,7 +237,7 @@ map.crs("wagner6");
 
 {sample}Maps\_Projections\_12{sample}
 
-###WSG84
+### WSG84
 
 World map in WSG84 projection:
 

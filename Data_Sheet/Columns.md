@@ -1,7 +1,7 @@
 {:index 3}
 # Columns
 
-A column is one vertical slice of the grid. It binds to one field of your data, carries a title in the header, and decides how the grid formats, sorts and edits every value under that title. With no setup at all the grid builds one column per key of the first row object, which is enough for a quick look at the data. As soon as you need a real table - your own titles, a money format, a fixed left column - you declare the columns yourself and take over the whole set.
+A column is one vertical slice of the grid. It binds to one field of your data, carries a title in the header, and decides how the grid formats, sorts and edits every value under that title. With no setup at all the grid builds one column per key of the first row object, which is enough for a quick look at the data. To find these keys, the grid reads only the first row, so a field that appears only in a later row gets no column. To make the grid look through more rows, pass their number to the {api:anychart.charts.DataSheet#autoColumnScan}autoColumnScan(){api} method, for example `autoColumnScan(100)`; `autoColumnScan(Infinity)` reads all rows. The columns go in the order in which their fields first appear. As soon as you need a real table - your own titles, a money format, a fixed left column - you declare the columns yourself and take over the whole set.
 
 This article shows how to declare columns, how to set the data type and the format of their cells, how to control their width, and how to pin a column to an edge or move it to another position. Every setting on this page belongs to a single column.
 
@@ -70,7 +70,7 @@ A format string holds the `{%value}` placeholder: the grid puts the cell value t
 
 **`this.value` is all there is.** The grid calls your function with an object that holds the cell value and nothing else - no row object, no field name, no row index. So a format function cannot look at another column of the same row. If your formatting depends on the whole row, build a ready-made text field in your data first and bind a column to that field.
 
-Both forms replace the default formatting of the type. So a number column with a format loses its thousands separator: `1200` renders as `$1200`, not `$1,200`. The default separator comes from `toLocaleString()`, so a format function can put it back. That is the last column in the block below. A format string cannot do this: `{decimalsCount:N}` sets the decimal places, but it never adds a separator.
+Both forms replace the default formatting of the type. So a number column with a format loses its thousands separator: `1200` renders as `$1200`, not `$1,200`. A format function can put the separator back with `toLocaleString()`. That is the last column in the block below. A format string cannot do this: `{decimalsCount:N}` sets the decimal places, but it never adds a separator.
 
 ```
 // a declared column is a string column unless you say otherwise

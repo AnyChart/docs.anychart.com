@@ -1,6 +1,6 @@
 # Localization
 
-##Overview
+## Overview
 
 All AnyChart products support full localization of input and output date/time and number formats, based on the *locale* mechanism. This article describes how to use locales (which is quite easy).
 
@@ -10,7 +10,7 @@ You can also see how locales work using our localization demo applications:
 
 - [AnyChart Localization and Date-Time Formatting Demo Application](https://www.anychart.com/solutions/localization-demo/)
 
-##Applying an Automatic Locale
+## Applying an Automatic Locale
 
 AnyChart provides built-in locales covering most regions and cultures. To use an automatic locale, first link a file from [AnyChart CDN](https://cdn.anychart.com/) or download it to your server and link it from there.
 
@@ -37,7 +37,7 @@ anychart.format.inputLocale('en-us');
 anychart.format.outputLocale('hi-in');
 ```
 
-##Tuning a Locale
+## Tuning a Locale
 
 If you want to use custom input and output date/time formats, you can tune them via the {api:anychart.format#inputDateTimeFormat}inputDateTimeFormat(){api} and {api:anychart.format#outputDateTimeFormat}outputDateTimeFormat(){api} methods:
 
@@ -62,6 +62,6 @@ chart.tooltip().titleFormat(function () {
 });
 ```
 
-##Locales in AnyChart CDN
+## Locales in AnyChart CDN
 
 You can get all available locales from [AnyChart CDN](https://cdn.anychart.com/) and either download them to your server or link directly from the CDN.

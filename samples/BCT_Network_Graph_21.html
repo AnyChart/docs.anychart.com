@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="BCT Network Graph 21"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+    
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-core.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-graph.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css" />
+    
+    <style>
+        html, body, #container {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<script>
+anychart.onDocumentReady(function () {
+
+    // create data
+    var data = {
+      nodes: [
+        {id: "Richard"},
+        {id: "Larry"},
+        {id: "Marta"},
+        {id: "Jane"},
+        {id: "Norma"},
+        {id: "Frank"},
+        {id: "Brett"},
+        {id: "Tommy"}
+      ],
+      edges: [
+        {from: "Richard", to: "Larry"},
+        {from: "Richard", to: "Marta"},
+        {from: "Larry",   to: "Marta"},
+        {from: "Marta",   to: "Jane"},
+        {from: "Jane",    to: "Norma"},
+        {from: "Jane",    to: "Frank"},
+        {from: "Jane",    to: "Brett"},
+        {from: "Brett",   to: "Frank"}
+      ]
+    };
+
+    // create a chart and set the data
+    var chart = anychart.graph(data);
+
+    // prevent zooming the chart with the mouse wheel
+    chart.interactivity().zoomOnMouseWheel(false);
+
+    // enable labels of nodes and edges
+    chart.nodes().labels().enabled(true);
+    chart.edges().labels().enabled(true);
+
+    // configure the text of labels
+    chart.nodes().labels().format("{%id}");
+    chart.edges().labels().format("{%from} - {%to}");
+
+    // set the background of labels of nodes and edges
+    chart.nodes().labels().background({enabled: true, fill: "#fff3e0", stroke: "#ffa000"});
+    chart.edges().labels().background({enabled: true, fill: "#e0f2f1", stroke: "#00bfa5"});
+
+    // set the chart title
+    chart.title("Network Graph: Label Background");
+
+    // set the container id
+    chart.container("container");
+
+    // initiate drawing the chart
+    chart.draw();
+});
+</script>
+</body>
+</html>

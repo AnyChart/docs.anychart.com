@@ -7,10 +7,13 @@ That is why the grid stays fast with a large data set: the first `draw()` of 5,0
 
 ## Buffer Size and Full Rendering
 
-To change how virtual scrolling works, call {api:anychart.charts.DataSheet#virtualScroll}virtualScroll(){api}. It returns the controller, which has two settings:
+To change how virtual scrolling works, call {api:anychart.charts.DataSheet#virtualScroll}virtualScroll(){api}. It returns the controller, which has three settings:
 
 * {api:anychart.core.dataSheet.VirtualScroll#bufferSize}bufferSize(){api} - the number of extra rows kept on each side, 10 by default. A bigger buffer makes fast scrolling smoother and keeps more rows in the page
 * {api:anychart.core.dataSheet.VirtualScroll#enabled}enabled(false){api} - renders every row at once. Use it only for small grids, or when you need the whole table in the page for printing or testing
+* {api:anychart.core.dataSheet.VirtualScroll#columns}columns(true){api} - renders only the columns in view, with the same buffer on each side and the pinned columns, the way rows are rendered. Use it for grids with many columns
+
+To show a big grid sooner, set a {api:anychart.charts.DataSheet#progressiveRowThreshold}progressiveRowThreshold(){api}: when a render has more rows than that, the first rows appear at once and the rest are drawn over the next animation frames. With {api:anychart.charts.DataSheet#skeleton}skeleton(true){api}, empty placeholder rows fill the space until the real rows arrive.
 
 The code below builds 5,000 rows and sets the buffer to 25:
 

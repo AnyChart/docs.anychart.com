@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <meta charset="UTF-8">
+    <meta name="ac:name" content="BCT Dependency Wheel 20"/>
+    <meta name="ac:short-desc" content=""/>
+    <meta name="ac:desc" content=""/>
+
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-base.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-dependency-wheel.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-exports.min.js"></script>
+    <script src="https://cdn.anychart.com/releases/{{branch-name}}/js/anychart-ui.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/{{branch-name}}/css/anychart-ui.min.css"/>
+
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+        body { display: flex; flex-direction: column; }
+        #controls { padding: 8px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; }
+        #container { flex: 1; }
+    </style>
+</head>
+<body>
+<div id="controls">
+    <span>Negative mode:</span>
+    <label><input type="radio" name="mode" onclick="changeNegativeMode('ignore')"> ignore</label>
+    <label><input type="radio" name="mode" onclick="changeNegativeMode('hatch')" checked> hatch</label>
+    <label><input type="radio" name="mode" onclick="changeNegativeMode('fill')"> fill</label>
+</div>
+<div id="container"></div>
+<script>
+anychart.onDocumentReady(function () {
+  // create data: the change in weekly flights between the cities, negative for the routes that lost flights
+  var data = [
+    {from: "Paris", to: "Tokyo", weight: 6},
+    {from: "Paris", to: "NYC", weight: -4},
+    {from: "Paris", to: "Dubai", weight: 3},
+    {from: "Tokyo", to: "NYC", weight: 5},
+    {from: "Tokyo", to: "Dubai", weight: -2},
+    {from: "NYC", to: "Cairo", weight: 2},
+    {from: "Dubai", to: "Cairo", weight: -3}
+  ];
+
+  // create a chart and set the data
+  chart = anychart.dependencyWheel(data);
+  // set the chart title
+  chart.title("Dependency Wheel: Negative Weights");
+
+  // draw the links with a negative weight with a hatch pattern
+  chart.negativeMode("hatch");
+
+  // set the container id
+  chart.container("container");
+  // initiate drawing the chart
+  chart.draw();
+});
+
+// choose how the links with a negative weight are drawn
+function changeNegativeMode(value) {
+  chart.negativeMode(value);
+}
+</script>
+</body>
+</html>

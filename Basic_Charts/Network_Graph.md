@@ -213,6 +213,20 @@ graph2.layout().iterationCount(0);
 
 {sample}BCT\_Network\_Graph\_04{sample}
 
+#### Subgraphs Placement
+
+To place the disconnected parts of a graph (subgraphs) in a grid instead of one row, combine the {api:anychart.charts.Graph#layout}layout(){api} method with {api:anychart.core.graph.elements.Layout#subgraphsPlacement}subgraphsPlacement(){api} and pass `"grid"` as a parameter. The rows of the grid follow the aspect ratio of the chart area:
+
+```
+// place disconnected subgraphs in a grid
+chart2.layout().subgraphsPlacement("grid");
+```
+
+The placement works only with the **forced** layout and an iteration step above 0.
+
+In the sample below, the subgraphs of the first chart are placed in a row, and for the second chart they are placed in a grid:
+
+{sample}BCT\_Network\_Graph\_20{sample}
 
 ### Rotation
 
@@ -576,7 +590,7 @@ A [Tooltip](../Common_Settings/Tooltip) is a text box displayed when a point on 
 
 To change the text of labels on the whole chart, combine the {api:anychart.charts.Graph#labels}labels(){api} and {api:anychart.core.ui.LabelsFactory#format}format(){api} methods with [tokens](../Common_Settings/Text_Formatters#string_tokens).
 
-To change the text of tooltips, do the same with the {api:anychart.charts.Graph#tooltip}tooltip(){api} and {api:anychart.core.ui.Tooltip#format}format(){api} methods.
+To change the text of tooltips, do the same with the {api:anychart.core.Chart#tooltip}tooltip(){api} and {api:anychart.core.ui.Tooltip#format}format(){api} methods.
 
 Please note that it is possible to adjust labels and tooltips of [nodes](#nodes), [groups](#groups), and [edges](#edges). Access them by using the following methods: {api:anychart.charts.Graph#nodes}nodes(){api}, {api:anychart.charts.Graph#group}group(){api}, {api:anychart.charts.Graph#edges}edges(){api}.
 
@@ -726,6 +740,22 @@ chart.tooltip().format(function() {
   }
 });
 ```
+
+#### Label Background
+
+To add a [background](../Appearance_Settings/Background) to labels, use the {api:anychart.core.ui.LabelsFactory#background}background(){api} method of the labels of nodes or edges:
+
+```
+// set the background of labels of nodes and edges
+chart.nodes().labels().background({enabled: true, fill: "#fff3e0", stroke: "#ffa000"});
+chart.edges().labels().background({enabled: true, fill: "#e0f2f1", stroke: "#00bfa5"});
+```
+
+A rotated label keeps its background under the text. The background is drawn with a solid fill: a gradient is reduced to its first color.
+
+In the sample below, labels of nodes and edges have backgrounds of different colors:
+
+{sample}BCT\_Network\_Graph\_21{sample}
 
 ### Navigation
 

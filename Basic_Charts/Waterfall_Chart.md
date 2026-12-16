@@ -279,13 +279,30 @@ series.selected().risingStroke("#0066cc", 4);
 
 {sample}BCT\_Waterfall\_Chart\_04{sample}
 
+#### Palette Colors
+
+To take the fills of the columns from the palette of the chart, call the {api:anychart.charts.Waterfall#usePaletteColors}usePaletteColors(){api} method with `true`; by default, the columns use the fills of the theme:
+
+```
+// take the fills of the columns from the palette
+chart.usePaletteColors(true);
+```
+
+Rising, falling, and total columns get the first, second, and third colors of the palette. To set these colors, use the {api:anychart.charts.Waterfall#palette}palette(){api} method; without it, the palette of the theme is used.
+
+The setting changes the fills only, not the strokes of columns and connectors. A fill set on the series overrides the palette color.
+
+In the sample below, the columns take their fills from the palette of the theme:
+
+{sample}BCT\_Waterfall\_Chart\_11{sample}
+
 #### Connectors
 
-A connector is a line connecting two columns of a Waterfall chart. To configure the stroke of connectors, use the {api:anychart.charts.Waterfall#connectorStroke}connectorStroke(){api} method:
+A connector is a line connecting two columns of a Waterfall chart. To configure the stroke of connectors, call the {api:anychart.charts.Waterfall#connectors}connectors(){api} method and then {api:anychart.core.waterfall.Connectors#stroke}stroke(){api}:
 
 ```
 // configure connectors
-chart.connectorStroke("#ff6666", 2, "2 2", "round");
+chart.connectors().stroke("#ff6666", 2, "2 2", "round");
 ```
 
 {sample}BCT\_Waterfall\_Chart\_05{sample}
@@ -306,7 +323,16 @@ var data = [
 ];
 ```
 
-Here is a sample, notice there is no connector between two last bars: **2023** and **Total**:
+A total column added with the {api:anychart.charts.Waterfall#addTotal}addTotal(){api} method can be drawn without the connector that leads to it: set the `drawConnector` field of its settings to `false`. The connector that starts at the total is drawn as usual:
+
+```
+// add a total without the connector that leads to it
+chart.addTotal({x: "Q2", name: "H1", drawConnector: false});
+```
+
+To change this setting on a total that is already added, use the {api:anychart.core.waterfall.Total#drawConnector}drawConnector(){api} method of the total.
+
+In the sample below, there is no connector between the last two columns, **2023** and **Total**, and no connector between **Q2** and the **H1** total:
 
 {sample}BCT\_Waterfall\_Chart\_09{sample}
 

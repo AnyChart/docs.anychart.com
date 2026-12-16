@@ -127,6 +127,21 @@ chart.legend().iconSize(20);
 
 {sample}CS\_Legend\_Items\_06{sample}
 
+### Hover Color
+
+To make legend icons take the hovered fill, stroke, and hatch fill of their series when the series or one of its points is hovered, call the {api:anychart.core.ui.Legend#iconHoverColor}iconHoverColor(){api} method with `true` as a parameter:
+
+```
+// make legend icons take the hovered color of their series
+chart.legend().iconHoverColor(true);
+```
+
+By default, the icons keep the normal color of their series. With the setting on, an icon returns to the normal color when the hover ends. An icon color set with the {api:anychart.core.cartesian.series.Column#legendItem}legendItem(){api} method of a series is kept on hover. This setting works for the series of Cartesian charts.
+
+In the sample below, hover over a column to see its legend icon change color:
+
+{sample}CS\_Legend\_Items\_09{sample}
+
 ## Spacing
 
 The {api:anychart.core.ui.Legend#itemsSpacing}itemsSpacing(){api} and {api:anychart.core.ui.Legend#iconTextSpacing}iconTextSpacing(){api} methods allow setting the spacing between legend items and between the icon and text of each item:

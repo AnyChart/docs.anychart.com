@@ -1,5 +1,5 @@
 {:index 0.55}
-#Combining series
+# Combining series
 
 * [Overview](#overview)
 * [Compatibility](#compatibility)
@@ -7,11 +7,11 @@
 * [zIndex](#zIndex)
 * [Samples](#samples)
 
-##Overview
+## Overview
 
 You don't have to do anything special to combine series in AnyChart: if series are compatible you just use them together with no fuss. Most of the sample we feature in [AnyChart JavaScript Charts Gallery](https://www.anychart.com/products/anychart/gallery/) take advantage of this feature and contain [lines and columns](https://www.anychart.com/products/anychart/gallery/Combined_Charts/Column,_Spline-Area_and_Spline_Chart.php), [range area and markers](https://www.anychart.com/products/anychart/gallery/Combined_Charts/Range_Spline-Area,_Spline_and_Marker_Chart.php), [stacked chart with lines](https://www.anychart.com/products/anychart/gallery/Combined_Charts/Stacked_Column_and_Line_Chart.php) and so on.
 
-##Compatibility
+## Compatibility
 
 Checking compatibility is very easy with [AnyChart API](https://api.anychart.com/):
 
@@ -24,7 +24,7 @@ Checking compatibility is very easy with [AnyChart API](https://api.anychart.com
 - {api:anychart.enums.MapSeriesType}anychart.enums.MapSeriesType{api} lists all series compatible within [Geo Maps](../Maps/Quick_Start)
 - {api:anychart.enums.StockSeriesType}anychart.enums.StockSeriesType{api} lists all series compatible within [Stock Charts](../Stock_Charts/Overview)
 
-##Wrong argument order
+## Wrong argument order
 
 *coming soon*
 
@@ -32,6 +32,6 @@ Checking compatibility is very easy with [AnyChart API](https://api.anychart.com
 
 *coming soon*
 
-##Samples
+## Samples
 
 *coming soon*

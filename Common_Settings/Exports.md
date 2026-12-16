@@ -39,7 +39,7 @@ anychart.exports.filename('custom_name');
 After you do so, all files, images, pdf and data, will be saved under this name, unless you override it when calling specific methods or for the specific chart. To set how a specific chart should be named when exporting set:
 
 ```
-chart.exports.filename('custom_name');
+chart.exports().filename('custom_name');
 ```
 
 ## Image
@@ -81,15 +81,16 @@ saveAsPng({"width": 360,
 
 ### JPG
 
-With {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} you can set width, height, quality and forceTransparentWhite flag and in addition to file name:
+With {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} you can set width, height and quality in addition to file name:
 
 ```
 saveAsJpg({"width": 360,
            "height": 500,
            "quality": 0.3,
-           "forceTransparentWhite": false,
            "filename": "My Chart JPG"});
 ```
+
+A JPEG has no transparency, so a chart with a transparent background is saved by {api:anychart.core.Chart#saveAsJpg}saveAsJpg(){api} on a white background.
 
 To launch the export you need to use these methods as shown:
 
@@ -121,7 +122,7 @@ chart.saveAsPdf();
 
 AnyChart provides several methods for saving current chart's data. Output formats are {api:anychart.core.Chart#saveAsCsv}CSV{api} and {api:anychart.core.Chart#saveAsXlsx}saveAsXlsx(){api} (Excel file).
 
-{api:anychart.enums.ChartDataExportMode}ChartDataExportMode{api} parameter defines what data is exported: only the data used by chart (`"specific"`), all data in the data set (`"raw"`) and a special mode for stock charts allows to export grouped data (`"grouped"`).
+{api:anychart.enums.ChartDataExportMode}ChartDataExportMode{api} parameter defines what data is exported: only the data used by chart (`"default"`), all data in the data set (`"raw"`) and a special mode for stock charts allows to export grouped data (`"grouped"`).
 
 ### CSV
 
@@ -131,7 +132,7 @@ With {api:anychart.core.Chart#saveAsCsv}saveAsCsv(){api} you can set how you exp
 saveAsCsv("raw",
           {"rowsSeparator": "\n",
           "columnsSeparator": ","},
-          filename: "csv_file");
+          "csv_file");
 ```
 
 CSV has several export modes that depend on chart type, see {api:anychart.enums.ChartDataExportMode}anychart.enums.ChartDataExportMode{api} to learn more.
@@ -175,6 +176,8 @@ chart.saveAsXml("chart_xml");
 // save chart data and configuration in json format
 chart.saveAsJson("json_config");
 ```
+
+To get the full configuration of a chart regardless of the other charts on the page, pass `true` as the second argument of {api:anychart.core.Chart#toJson}toJson(){api}: `chart.toJson(true, true)`. Without it, the output of toJson() and {api:anychart.core.Chart#saveAsJson}saveAsJson(){api} depends on the charts created earlier on the page: once a treemap or a sunburst chart has been created, it holds only the settings that differ from the default theme. Both forms load back to an equivalent chart. The saveAsJson() method always saves the default output.
 
 Here is a sample of chart save as XML and save as JSON methods:
 

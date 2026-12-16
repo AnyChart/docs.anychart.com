@@ -37,7 +37,7 @@ anychart.onDocumentReady(function () {
   var bar = document.createElement('div');
   bar.style.cssText = 'height:40px;padding:8px;box-sizing:border-box;font:13px Arial,sans-serif';
   bar.innerHTML = '<button id="undo">Undo last edit</button> ' +
-                  '<span>double-click a Product or Price cell to edit it</span>';
+                  '<span id="hint">double-click a Product or Price cell to edit it</span>';
   document.body.insertBefore(bar, container);
 
   var panel = document.createElement('div');
@@ -64,6 +64,15 @@ anychart.onDocumentReady(function () {
     return true;
   });
 
+  // syncHandler receives every edit, sort and filter the grid has applied
+  // a rejected promise puts the previous value back
+  chart.syncHandler(function (change) {
+    if (change.kind === 'edit' && change.newValue > 5000) {
+      return Promise.reject('a price above 5000 is refused');
+    }
+    return Promise.resolve();
+  });
+
   // the edits are written into the row objects you passed to data()
   var panelEl = document.getElementById('panel');
   function showData() {
@@ -78,6 +87,11 @@ anychart.onDocumentReady(function () {
   // so read your array on the next tick
   chart.listen('celleditend', function () {
     setTimeout(showData, 0);
+  });
+
+  // syncerror reports a change the sync handler rejected
+  chart.listen('syncerror', function (e) {
+    document.getElementById('hint').innerHTML = 'rejected: ' + e.error;
   });
 
   // undo() reverts the last committed change and redraws by itself
